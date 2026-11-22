@@ -1,86 +1,190 @@
 # Peak Unemployment
 
-**The group chat between jobs.** An anonymous community for people between jobs, with public rooms and consent-based private conversations.
+**The group chat between jobs.**
 
-The React frontend now connects to Hono APIs, Supabase Auth/PostgreSQL/Storage and Realtime. New account/profile features include password signup and recovery, username checks, profile media and private employment history. **External providers are not configured or live-tested yet; this is not deployed.**
+![React 19](https://img.shields.io/badge/React-19-149eca) ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6) ![Node.js 24.13+](https://img.shields.io/badge/Node.js-24.13%2B-43853d)
 
-Production never falls back to simulated accounts. A local UI demo requires both a development build and `VITE_FRONTEND_DEMO=true`. See [backend delivery and remaining checks](docs/backend-delivery.md), [authentication setup](docs/authentication.md), [schema](docs/database-schema.md), and [free deployment](docs/backend-deployment.md).
+A pseudonymous community for job seekers, recent graduates, and people between jobs. Read public conversations, choose a nickname, and join a lounge or an industry room. Private conversations start only after a request is accepted.
 
-## Run locally
+[Live application](https://peak-unemployment.vercel.app) · [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Known limitations](#status-and-roadmap)
 
-Run `npm run setup` to prepare ignored environment files and identify missing provider configuration. Test identities are available only to `npm run test:internal`, which starts an isolated server on port 5175 and stops it afterward. The optional frontend demo stays in memory until reload and is excluded from production account flows. See [Google/email setup](docs/authentication.md).
+## Why it exists
 
-```sh
-npm ci
-npm run dev
+Job searching can be isolating. Professional networks often ask people to present achievements when they mostly want somewhere to talk. Peak Unemployment offers a shared conversation without requiring a public real name or résumé. It is a social space, not a job board, recruitment service, or employment guarantee.
+
+“Anonymous” describes the public identity: accounts still have authentication records. Public posts are readable by visitors. Private messages are access-controlled, **not end-to-end encrypted**.
+
+## Features
+
+| Area | Implemented behavior |
+|---|---|
+| Public experience | Lounge and industry pages, bounded public message feeds, metadata and sitemap. The homepage defaults to a clearly labeled, opt-in fictional conversation demo. |
+| Accounts | Anonymous joining with Turnstile, Google sign-in integration, onboarding, username availability and a 30-day rename cooldown. Email registration/recovery code exists but needs configured delivery. |
+| Chat | Persisted messages, reply references, reactions, emoji picker, own-message removal, cursor history, failed-send retry and realtime-triggered refresh. |
+| Private conversations | Request, accept/decline, participant authorization, blocking, closing conversations and read cursors. Requests start disabled. |
+| Notifications | Persisted replies, requests, acceptance and private-message events; unread counts, read/unread controls, preferences and recipient-scoped subscriptions. |
+| Profiles | Public previews, optional bio/mood/profession, avatar/banner crop and upload, and visibility-controlled employment information. |
+| Safety | Reports, restricted moderation actions, database authorization, per-user action limits, strict request validation and account deletion. |
+| Interface | Day Shift/Night Shift, keyboard-accessible dialogs, reduced-motion support and optional incoming-message announcements. |
+
+These features are supported by source and tests; that is not a claim that every provider or live flow has completed acceptance testing. See the status section below.
+
+## How it works
+
+1. A visitor reads a public room or plays the fictional homepage demonstration. Browsing does not create an account.
+2. Joining creates an anonymous Supabase session after CAPTCHA verification, then collects a nickname and optional profile details.
+3. The browser sends authenticated requests to the same-origin Hono API. The API validates input and verifies the session.
+4. PostgreSQL functions enforce ownership, room/conversation access, consent, rate limits and reply references before committing changes.
+5. Supabase Realtime signals changes; TanStack Query refetches authorized records. Foreground polling reconciles missed events.
+
+```mermaid
+flowchart LR
+  UI[React browser app] -->|Bearer token| API[Hono API on Vercel]
+  UI --> Auth[Supabase Auth]
+  API -->|Caller identity and RPCs| DB[(PostgreSQL with RLS)]
+  API -->|Validated profile media| Storage[Supabase Storage]
+  DB --> RT[Supabase Realtime]
+  RT -->|Invalidate and refetch| UI
+  Static[Prerendered public HTML and assets] --> UI
 ```
 
-Open the Vite URL, normally http://127.0.0.1:5173/. To enable real conversations, fill your own `.env` and `.dev.vars` from the example files, enable anonymous Auth and Turnstile, apply **all** migrations and seed rooms, then restart Vite. Never commit filled environment files.
+## Technology stack
+
+| Responsibility | Technology | Use |
+|---|---|---|
+| Interface | React 19, TypeScript, React Router 8 | Components, typed code and route navigation |
+| Server state | TanStack Query 5 | Caching, pagination, retries and invalidation |
+| Styling | CSS tokens, Tailwind CSS 4, Radix UI, Lucide, Motion | Themes, accessible primitives, icons and message transitions |
+| API | Hono 4, Zod 4 | HTTP routes, middleware and payload validation |
+| Data and identity | Supabase PostgreSQL, Auth, Storage, Realtime | Transactions, sessions, media and change delivery |
+| Build and hosting | Vite 8, Node.js 24+, Vercel | Build, public prerendering and same-origin API functions |
+| Alternate hosting | Cloudflare Workers and Wrangler | Retained Worker deployment path and optional Node proxy layout |
+| Verification | Vitest, Testing Library, PGlite, Playwright, axe, Lighthouse | Unit, SQL authorization, browser, accessibility and performance checks |
+
+Exact versions are pinned or constrained in [package.json](package.json) and resolved in [package-lock.json](package-lock.json). There is no AI API, blockchain, custom WebSocket server or ORM in the active application.
+
+## Getting started
+
+### Prerequisites
+
+- Node.js **24.13.0 or newer**, with npm. CI uses Node 24.
+- Git.
+- A separate Supabase development project and Turnstile configuration for real account/chat testing. Docker and the Supabase CLI are optional for a local database/Auth stack.
+
+```sh
+git clone https://github.com/nimraweb3/Peak-UnEmployement.git
+cd Peak-UnEmployement
+npm ci
+npm run setup
+```
+
+`setup` copies missing example files to `.env.local` and `.dev.vars`, preserves existing files, and reports missing values. A nonzero exit on an unconfigured checkout is expected; it does not provision providers.
+
+### Configure your development environment
+
+Fill the ignored files using your **development** project. See [configuration](docs/configuration.md) for every variable and [authentication](docs/authentication.md) for provider setup.
+
+- `.env.local`: Supabase URL and publishable key, public Turnstile site key and frontend options.
+- `.dev.vars`: server Supabase settings, server-only service-role key and application origin.
+- Never put a service-role key, Google client secret or SMTP password in a `VITE_` variable.
+
+Apply every migration in timestamp order and seed the rooms. For a hosted **development** project:
 
 ```sh
 npx supabase login
-npx supabase link --project-ref YOUR_PROJECT_REF
+npx supabase link --project-ref YOUR_DEVELOPMENT_PROJECT_REF
 npx supabase db push --include-seed
 ```
 
-Set both `SITE_URL` and `VITE_SITE_URL` to the actual production HTTPS origin before deployment. See [deployment](docs/deployment.md) and [database operations](docs/database.md).
+These commands change the linked database; verify the project first. Do not reset production. The alternative local Docker workflow is in [authentication setup](docs/authentication.md#local-auth-testing).
 
-## What is implemented
+Enable anonymous Auth and configure Turnstile in Supabase. Allow the actual frontend callback origin. Google OAuth and email delivery require their own provider configuration. Keep `VITE_EMAIL_AUTH_ENABLED=false` until verification and recovery emails have been tested.
 
-- Offbeat Social: warm-white light theme, coordinated dark mode, local Space Grotesk/Inter fonts and original conversation/peak branding.
-- Chat-first homepage and public industry rooms. Guests read a narrow 30-row database projection, with visible-tab 15-second polling and bounded history. Browsing never creates an Auth account.
-- Context-preserving four-step join dialog: nickname, industry, optional situation and DM requests off by default. Successful joining focuses the composer.
-- Existing authenticated realtime messages, reactions, own-message deletion, history, pending/retry behavior, profile/settings, recovery, reports, blocks and moderation.
-- Private conversations require accepted requests, participant membership and no block. These checks remain enforced in PostgreSQL.
-- Server-rendered public descriptions and information pages; canonical/OG/Twitter metadata, robots, sitemap, accurate structured data, real 404s and private-route noindex headers. User messages are never rendered into crawler-facing HTML.
-- Keyboard-accessible dialogs, focus restoration, contrast-tested tokens, responsive reflow and optional polite message announcements. The message history is not one noisy live region.
+```sh
+npm run dev
+```
 
-## Verification
+Open the Vite URL printed in the terminal, normally `http://127.0.0.1:5173/`. Restart after changing environment files. An unconfigured checkout can render public UI, but real accounts and conversations will be unavailable.
+
+### UI-only development
+
+With Supabase variables empty, `VITE_FRONTEND_DEMO=true` enables an explicit development-only in-memory adapter. It is not a backend test and cannot activate in a production build. Separately, `npm run test:internal` uses a disposable fixture server on port 5175. Neither is the public homepage's fictional conversation demonstration.
+
+### Build and checks
 
 ```sh
 npm run typecheck
 npm run lint
 npm test
 npm run build
-npx playwright install chromium
-npm run test:e2e
+node scripts/check-secrets.mjs
 npm audit
 ```
 
-The normal browser suite expects an unconfigured local installation. Explicitly isolated request fixtures test empty/populated guest rendering; production does not include those fixtures. The separate live two-session suite needs `LIVE_E2E=1` and an isolated Supabase test project. It is skipped until credentials exist.
+`npm test` runs unit/component and isolated PostgreSQL tests without hosted credentials. `build` runs TypeScript, Vite and public prerendering; it writes public assets to `dist/client`. Do not publish the whole `dist` tree: Worker development output can contain local environment data.
 
-For real local mobile Lighthouse reports:
-
-```sh
-npm run build
-npm run preview -- --host 127.0.0.1 --port 4173
-# In another terminal:
-node scripts/audit.mjs
-```
-
-Results, limitations and links to reports: [verification](docs/verification.md). Design decisions, complete palette and assets: [redesign report](docs/redesign.md).
-
-## Preview and brand assets
-
-Actual screenshots: [390px](docs/screenshots/redesign-390.png), [768px](docs/screenshots/redesign-768.png), [1440px](docs/screenshots/redesign-1440.png), [dark desktop](docs/screenshots/redesign-dark-desktop.png), [join dialog](docs/screenshots/redesign-join.png). These show the real unconfigured app, not fabricated community activity. Earlier screenshots are historical references.
-
-Original vectors, outlined wordmarks, app icon and social image: [public/brand](public/brand). [Concept exploration](docs/brand/concepts.png) and [font licenses](public/fonts). To regenerate assets, prepare the local TTF using `scripts/prepare-brand.py` (FontTools + Brotli), then run `node scripts/generate-brand.mjs`.
-
-## Architecture and deployment
-
-React/Vite/TypeScript, Hono on Cloudflare Workers, Supabase Auth/PostgreSQL/Realtime, TanStack Query, Radix dialogs, Motion for member message entry, Vitest/PGlite/Playwright. The old 3D component is unused and absent from the production bundle. No always-on Node server, paid chat provider or AI API is required.
-
-[Architecture](docs/architecture.md) · [Security](docs/security.md) · [Deployment](docs/deployment.md) · [Database](docs/database.md)
-
-After live validation and environment setup:
+Browser suites:
 
 ```sh
-npx wrangler login
-npx wrangler secret put SUPABASE_URL
-npx wrangler secret put SUPABASE_PUBLISHABLE_KEY
-npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
-npx wrangler secret put SITE_URL
-npm run deploy
+npx playwright install chromium
+npm run test:e2e
+npm run test:internal
+npx playwright test --config playwright.production.config.ts
 ```
 
-No deployment, cloud provisioning or billing change was performed. The service secret is server-only and used exclusively for self-account deletion. Private messages are not end-to-end encrypted. Blocking protects signed-in interactions, but deliberately public posts remain readable as a guest. Before public launch, complete hosted Auth/Realtime/email checks, publish operator contacts and retention, review the legal text and measure real load/costs. Field INP has not been measured.
+The default suite expects an unconfigured development environment and explicitly selects live homepage mode for guest-feed fixtures. The production suite checks public routes only against the fixed live URL. The separate `LIVE_E2E=1` suite requires an isolated Supabase project and test CAPTCHA configuration; do not point it at production. See [testing details](docs/README.md#verification).
+
+### Deployment
+
+The active deployment uses Vercel static assets plus `api/index.ts`. After building, `node scripts/package-vercel-fullstack.mjs` produces an allowlisted upload manifest under `.vercel/`; the manifest itself does not deploy anything. See [current deployment architecture](docs/architecture.md) and [deployment history](docs/backend-live.md).
+
+`npm run deploy` targets **Cloudflare Workers**, not Vercel. The frontend-only packager deliberately returns unavailable API responses and is not a full-stack release path.
+
+### Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| Setup exits with missing variables | Fill the names reported; it checks presence, not connectivity. |
+| Join stays disabled | Supabase configuration, Turnstile site key/domain and successful verification. |
+| API says service unavailable | Server environment, all migrations, and selected deployment entry. |
+| Email signup/recovery is unavailable | This is intentional while SMTP and confirmation delivery are unconfigured. |
+| Callback fails or opens the wrong environment | Supabase redirect allowlist, actual port/origin and original PKCE browser session. |
+| Browser executable is missing | Run `npx playwright install chromium`; the production config also accepts `PLAYWRIGHT_CHANNEL=msedge`. |
+| Fixture browser tests see real data | Use an unconfigured test checkout; do not reuse a running configured dev server. |
+
+## Repository structure
+
+```text
+api/                  Vercel same-origin API entry
+src/react-app/        Pages, components, hooks, browser state and styles
+src/shared/           Shared schemas, types, copy, public rendering and SEO
+src/worker/           Portable Hono API, middleware and route modules
+supabase/             Database configuration, ordered migrations and room seed
+public/               Brand assets, licensed fonts and public headers
+scripts/              Setup, prerendering, packaging, media cleanup and audits
+tests/                Unit, PostgreSQL/API integration and browser suites
+docs/                 Guides, design references and dated implementation reports
+.github/              CI workflow and dependency-update configuration
+```
+
+`server.ts` and `vercel.backend.json` support the alternative proxy-only API layout. They are retained intentionally. [Documentation index](docs/README.md) explains which reports are historical.
+
+## Status and roadmap
+
+The application is deployed. The latest recorded verification on **November 19, 2026** reported 105 automated tests and four public production browser tests passing. Public pages were checked at nine widths in both themes with no automated axe violations. These results do not establish complete WCAG conformance.
+
+Remaining work documented in the repository:
+
+- Configure and test SMTP before enabling public email registration/recovery.
+- Complete live two-user notification/reconnect tests and signed-in responsive/device checks.
+- Complete Google consent/callback testing; reaching the account chooser is not a successful login test.
+- Configure shared network-level rate limiting for Vercel, scheduled media cleanup, monitoring and restore drills.
+- Improve measured performance. The last uncontended mobile Lighthouse sample was 82 performance, with 100 accessibility/best-practices/SEO; field INP is unmeasured.
+
+There are no promised release dates. The GitHub workflow runs checks; it does not automatically deploy this upload-based Vercel release.
+
+## Contributing and licensing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a change. Keep public copy honest, retain database authorization tests, and report security issues without posting credentials or private messages.
+
+**No project license has been specified.** Public source availability is not an open-source license grant. Third-party font notices are preserved in [public/fonts](public/fonts); those notices do not license the rest of this repository. Thank you to the maintainers of the libraries listed in the package manifest.
