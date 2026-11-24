@@ -1,26 +1,10 @@
-# Contributing to Peak Unemployment
+# Contributing
 
-Start with the [README](README.md), [documentation index](docs/README.md) and [architecture](docs/architecture.md). No project license has been selected; clarify reuse/distribution expectations with the maintainer before relying on the source as open-source licensed software.
+Read the [README](README.md), [setup guide](docs/configuration.md) and [architecture](docs/architecture.md). Use a separate development Supabase project for account or database changes.
 
-## Local workflow
+Keep changes focused. Describe the bug or user problem, the resulting behavior, and how you checked it. For visual changes, include mobile and desktop screenshots in both themes using synthetic data.
 
-1. Fork or clone the repository and run `npm ci` with Node 24.13+.
-2. Run `npm run setup`; configure a separate development Supabase project if working on real accounts or chat. Never use production credentials for disposable test fixtures.
-3. Create a focused branch such as `git switch -c codex/fix-reply-focus`.
-4. Make the smallest coherent change. Preserve unrelated local changes and database migrations.
-5. Run the relevant checks below, inspect `git diff --check`, and review the diff for secrets or generated files before opening a pull request.
-
-## Conventions
-
-- TypeScript and React function components; pages in `src/react-app/pages`, reusable UI in `components`, state subscriptions in hooks/contexts.
-- Shared request schemas/types belong in `src/shared`. API route modules belong in `src/worker/routes` and are mounted in the shared Hono entry.
-- Keep permission decisions in backend/database code. Never trust sender IDs, roles or arbitrary notification recipients from the browser.
-- Add new SQL migrations instead of rewriting applied migrations. Exercise RLS using separate test identities.
-- Reuse Button, Modal, MessageBubble and semantic theme tokens. Keep keyboard focus, reduced motion and mobile reflow working.
-- Follow the existing formatting. `npm run format` formats broadly; prefer `npx prettier --write path/to/changed-file.tsx` for a focused change and inspect the result.
-- Forms currently use controlled React state and Zod; an installed package alone does not establish a project convention.
-
-## Validation
+## Before opening a pull request
 
 ```sh
 npm run lint
@@ -31,18 +15,17 @@ node scripts/check-secrets.mjs
 git diff --check
 ```
 
-Install Playwright browsers before UI suites. `npm run test:e2e` uses an unconfigured local server; `npm run test:internal` starts isolated fixtures. The production browser config is public/read-only. Live authenticated tests require a separate configured test environment. State exactly what ran and what remains unverified. SQL tests use PGlite with mocked Auth infrastructure; they do not prove hosted Auth, Storage or realtime delivery.
+Install Playwright browsers before running UI tests. The normal browser suite expects unconfigured local services; the live-session suite needs an isolated Supabase test project. Report skipped checks as well as passing ones.
 
-## Issues and pull requests
+## Conventions
 
-Use the repository's GitHub Issues for reproducible bugs or feature proposals, where enabled. Include the route, expected/actual behavior, steps, browser/viewport and a redacted screenshot if helpful. For proposals, explain the user problem and a bounded approach. Do not assume a label means the maintainer has reserved work; discuss large changes first.
+- Reuse existing components and theme tokens. Preserve keyboard focus and reduced-motion behavior.
+- Keep request schemas in `src/shared` and API handlers in `src/worker/routes`.
+- Enforce permissions in SQL/API code, not just hidden buttons. Test changes with different identities.
+- Add migrations instead of rewriting applied ones.
+- Format changed files with Prettier and avoid unrelated formatting churn.
+- Keep credentials, account sessions and private message content out of commits and issue reports.
 
-A pull request should explain the problem, resulting behavior, relevant tests and any migration/configuration impact. Include Day/Night and mobile screenshots for visual changes, using synthetic data. Do not include environment files, test account sessions, logs containing user data, or generated QA evidence accidentally.
+Use GitHub Issues for reproducible bugs or feature proposals where available. Include steps, expected/actual behavior and browser details. Discuss large changes before implementation. For sensitive security findings, use private vulnerability reporting if enabled, or ask for a private channel without disclosing the vulnerability publicly.
 
-## Security reports
-
-Do not post working credentials, exploit payloads with real private data, or private conversations in public issues. Use GitHub's private vulnerability reporting if the repository offers it. Otherwise ask the maintainer for a private reporting channel without disclosing the sensitive details publicly. No dedicated security mailbox or community chat is established in this repository.
-
-## Scope
-
-Keep unrelated dependency upgrades and design rewrites separate. Do not add paid services, change public privacy promises, or deploy production as part of routine validation. Preserve font attribution and existing notices. Never rewrite shared Git history as cleanup.
+No project license has been selected. Preserve third-party notices and clarify reuse expectations with the maintainer. Routine contributions should not deploy production or rewrite shared Git history.
