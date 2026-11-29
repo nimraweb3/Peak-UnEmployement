@@ -274,15 +274,22 @@ it("keeps unsent drafts scoped to the room and clears them after sending", async
     target: { value: "My unfinished thought" },
   });
   view.rerender(panel("tech"));
-  expect(screen.getByLabelText("Message", { exact: true })).toHaveValue("");
+  expect(
+    (screen.getByLabelText("Message", { exact: true }) as HTMLTextAreaElement)
+      .value,
+  ).toBe("");
   view.rerender(panel("lounge"));
-  expect(screen.getByLabelText("Message", { exact: true })).toHaveValue(
-    "My unfinished thought",
-  );
+  expect(
+    (screen.getByLabelText("Message", { exact: true }) as HTMLTextAreaElement)
+      .value,
+  ).toBe("My unfinished thought");
   vi.mocked(api).mockResolvedValue({});
   fireEvent.click(screen.getByRole("button", { name: "Send message" }));
   await waitFor(() => expect(api).toHaveBeenCalled());
   view.rerender(panel("tech"));
   view.rerender(panel("lounge"));
-  expect(screen.getByLabelText("Message", { exact: true })).toHaveValue("");
+  expect(
+    (screen.getByLabelText("Message", { exact: true }) as HTMLTextAreaElement)
+      .value,
+  ).toBe("");
 });
