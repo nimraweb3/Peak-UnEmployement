@@ -1,6 +1,7 @@
+import { RoomDeck } from "./RoomDeck";
 import { useState, type ReactNode, type MouseEvent } from "react";
 import { ThemeControl } from "./ThemeControl";
-import { Brand, BrandMark } from "./brand";
+import { Brand } from "./brand";
 import { industries, nickname } from "./config";
 import { roomNames } from "./rooms";
 export { roomNames, roomDescriptions } from "./rooms";
@@ -70,8 +71,8 @@ export function PublicPage({
           <Brand />
         </a>
         <nav aria-label="Main navigation">
-          <a href="#rooms">Find your people</a>
-          <a href="/community-guidelines">House rules</a>
+          <a href="#rooms">Explore rooms</a>
+          <a href="#how-it-works">How it works</a>
         </nav>
         <div className="ah-header-actions">
           <ThemeControl value={theme} onChange={onTheme} />
@@ -101,16 +102,18 @@ export function PublicPage({
               <span className="ah-small-mark" aria-hidden="true">
                 ↳
               </span>{" "}
-              The internet’s unofficial break room
+              For the days between jobs
             </div>
             <h1>
-              The group chat
+              Currently
               <br />
-              <span>between jobs.</span>
+              unemployed.
+              <br />
+              <span>Currently online.</span>
             </h1>
             <p className="ah-lede">
-              No résumé. No awkward networking. Just people talking about
-              everything that comes with being between jobs.
+              A little corner of the internet for people figuring things out.
+              Pull up a chair.
             </p>
             <div className="ah-actions">
               <a
@@ -129,21 +132,10 @@ export function PublicPage({
               <span aria-hidden="true">◎</span> Or just read the room. That’s
               fine too.
             </p>
-            <div className="ah-desk-object" aria-hidden="true" data-depth="18">
-              <div className="ah-object-shadow" />
-              <div className="ah-object-back" />
-              <div className="ah-object-front">
-                <BrandMark />
-                <span>
-                  OFF THE CLOCK.
-                  <br />
-                  <strong>STILL IN THE CHAT.</strong>
-                </span>
-                <i>↗</i>
-              </div>
-              <span className="ah-object-caption">
-                Your job title can sit this one out.
-              </span>
+            <div className="iris-orbit" aria-hidden="true" data-depth="28">
+              <span className="orbit-ring" />
+              <span className="orbit-bubble">...</span>
+              <span className="orbit-caption">OFF THE CLOCK. STILL HERE.</span>
             </div>
           </div>
           <section
@@ -230,7 +222,9 @@ export function PublicPage({
           className="ah-community reveal-section"
           aria-label="About the community"
         >
-          <span className="ah-section-label">01 / A little company</span>
+          <span className="ah-section-label">
+            You don’t have to make it sound good.
+          </span>
           <h2>
             Some days you need advice.
             <br />
@@ -247,50 +241,41 @@ export function PublicPage({
           <div className="ah-section-heading">
             <div>
               <span className="ah-section-label">
-                02 / Find a familiar corner
+                A room for whatever’s on your mind
               </span>
               <h2>
-                Find your people<span>.</span>
+                Find your corner<span>.</span>
               </h2>
             </div>
             <p>Different industries. Surprisingly similar problems.</p>
           </div>
-          <nav className="ah-room-directory" aria-label="Industry discovery">
-            {industries.map((r, i) => (
-              <a
-                className={"ah-room-card room-art-" + i}
-                href={"/rooms/" + r.slug}
-                key={r.slug}
-                onClick={(e) => changeRoom(e, r.slug)}
-                aria-current={slug === r.slug ? "page" : undefined}
-                data-tilt=""
-              >
-                <div className="ah-room-art" aria-hidden="true">
-                  <span>{r.icon}</span>
-                  <i />
-                  <b>{String(i + 1).padStart(2, "0")}</b>
-                </div>
-                <div className="ah-room-card-copy">
-                  <h3>{r.name}</h3>
-                  <p>{roomDescriptions[r.slug]}</p>
-                  <span className="ah-room-enter">
-                    Enter room <span aria-hidden="true">↗</span>
-                  </span>
-                </div>
-              </a>
-            ))}
-          </nav>
+          <RoomDeck
+            member={member}
+            onRoom={
+              onRoom
+                ? (next) => {
+                    onRoom(next);
+                    document
+                      .getElementById("public-room-title")
+                      ?.scrollIntoView({ block: "center" });
+                  }
+                : undefined
+            }
+          />
         </section>
         <section
           className="ah-identity reveal-section"
           aria-labelledby="identity-title"
+          id="how-it-works"
         >
           <div className="ah-identity-copy">
-            <span className="ah-section-label">03 / A name, not a résumé</span>
+            <span className="ah-section-label">
+              Your name here is up to you
+            </span>
             <h2 id="identity-title">
-              No real names.
+              No introductions
               <br />
-              <span>No awkward intros.</span>
+              <span>required.</span>
             </h2>
             <p>
               Pick a nickname and join a conversation. Share as much or as
@@ -351,7 +336,7 @@ export function PublicPage({
         <a href="/" aria-label="Peak Unemployment home">
           <Brand />
         </a>
-        <span>A place to talk.</span>
+        <span>For the days between jobs.</span>
         <nav aria-label="Footer navigation">
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>

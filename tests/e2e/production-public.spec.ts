@@ -25,7 +25,7 @@ test("static documents and crawler boundaries work without JavaScript", async ({
 
 test("production guidelines navigation and direct refresh", async ({page}) => {
   await page.goto("/");
-  await page.getByRole("navigation", {name:"Main navigation"}).getByRole("link", {name:"House rules"}).click();
+  await page.locator(".ah-chat-label").getByRole("link", {name:"House rules"}).click();
   await expect(page.getByRole("heading", {level:1})).toHaveText("A few ground rules.");
   await page.reload();
   await expect(page.getByRole("heading", {level:1})).toHaveText("A few ground rules.");
@@ -38,7 +38,7 @@ test("public demo and both shifts reflow with no axe violations", async ({page})
   for(const width of [320,375,390,430,768,1024,1280,1440,1920]) {
     await page.setViewportSize({width,height:900});
     await page.goto("/");
-    await expect(page.getByRole("heading",{level:1})).toContainText("The group chat");
+    await expect(page.getByRole("heading",{level:1})).toContainText("Currently");
     for(const theme of ["Day Shift","Night Shift"]) {
       await page.getByRole("radio",{name:theme,exact:true}).check();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
