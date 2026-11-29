@@ -18,7 +18,7 @@
     );
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", dark ? "#11151B" : "#F8F7F2");
+      ?.setAttribute("content", dark ? "#0D0B14" : "#F5F2FA");
   };
   apply();
   media.addEventListener("change", apply);

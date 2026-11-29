@@ -36,12 +36,12 @@
   --elevation-modal: 0 24px 72px rgb(23 26 33 / 20%);
 }
 [data-theme="dark"] {
-  --surface-nav: #151b24;
-  --surface-chat: #191f28;
-  --surface-popover: #2b3442;
-  --bubble-incoming: #262e39;
-  --bubble-outgoing: #2c3857;
-  --bubble-border: #46536a;
+  --surface-nav: #171122;
+  --surface-chat: #15111e;
+  --surface-popover: #282138;
+  --bubble-incoming: #282138;
+  --bubble-outgoing: #35264d;
+  --bubble-border: #534364;
   --elevation-base: 0 2px 5px rgb(0 0 0 / 12%);
   --elevation-hover: 0 6px 18px rgb(0 0 0 / 18%);
   --elevation-floating: 0 16px 42px rgb(0 0 0 / 28%);
