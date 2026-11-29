@@ -1,6 +1,14 @@
+import { RoomDeck } from "../../../shared/RoomDeck";
 import { NotificationProvider, NotificationBell } from "../notifications";
 import { Brand } from "../../../shared/brand";
-import { NavLink, Outlet, Navigate, Link, useLocation } from "react-router";
+import {
+  NavLink,
+  Outlet,
+  Navigate,
+  Link,
+  useLocation,
+  useNavigate,
+} from "react-router";
 import {
   MessageCircle,
   Settings,
@@ -9,6 +17,9 @@ import {
   ShieldCheck,
   Menu,
   X,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Compass,
 } from "lucide-react";
 import { ThemeControl } from "../../../shared/ThemeControl";
 import { usePreferences } from "../../contexts/preferences";
@@ -24,11 +35,14 @@ export default function Shell() {
   const { ready, session, profile, loading, error } = useSession();
   const { theme, setTheme } = usePreferences();
   const location = useLocation();
+  const navigate = useNavigate();
+  const [discovering, setDiscovering] = useState(false);
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
     main.current?.focus();
   }, [location.pathname, profile?.onboarding_completed]);
   const [open, setOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const admin = useQuery({
     queryKey: ["admin"],
     queryFn: () => api<{ admin: boolean }>("/admin"),
@@ -108,21 +122,67 @@ export default function Shell() {
             </nav>
           </Modal>
         )}
-        <aside className="sidebar">
+        <Modal
+          open={discovering}
+          onOpenChange={setDiscovering}
+          title="Find your corner."
+          description="Explore the community’s public rooms."
+        >
+          <RoomDeck
+            member
+            onRoom={(slug) => {
+              navigate(
+                slug === "lounge" ? "/app/lounge" : `/app/rooms/${slug}`,
+              );
+              setDiscovering(false);
+            }}
+          />
+        </Modal>
+        <aside className={`sidebar ${collapsed ? "sidebar-collapsed" : ""}`}>
           <Link to="/app/lounge" aria-label="Peak Unemployment lounge">
             <Brand />
           </Link>
-          <div className="sidebar-caption">PEOPLE BETWEEN JOBS</div>
+          <button
+            className="icon-button sidebar-toggle"
+            aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}
+            aria-expanded={!collapsed}
+            onClick={() => setCollapsed(!collapsed)}
+          >
+            {collapsed ? (
+              <PanelLeftOpen size={19} />
+            ) : (
+              <PanelLeftClose size={19} />
+            )}
+          </button>
+          <div className="sidebar-caption">Your corner of the internet.</div>
           <nav onClick={() => setOpen(false)}>
-            <NavLink to="/app/lounge">
+            <NavLink
+              to="/app/lounge"
+              aria-label="Main Lounge"
+              title="Main Lounge"
+            >
               <Coffee size={19} />
-              Main Lounge
+              <span className="nav-text">Main Lounge</span>
             </NavLink>
-            <span className="nav-label">FIND YOUR PEOPLE</span>
+            <button
+              className="discover-nav"
+              aria-label="Discover rooms"
+              title="Discover rooms"
+              onClick={() => setDiscovering(true)}
+            >
+              <Compass size={19} />
+              <span className="nav-text">Discover rooms</span>
+            </button>
+            <span className="nav-label">YOUR ROOMS</span>
             {industries.map((room) => (
-              <NavLink to={`/app/rooms/${room.slug}`} key={room.slug}>
+              <NavLink
+                to={`/app/rooms/${room.slug}`}
+                key={room.slug}
+                aria-label={room.name}
+                title={room.name}
+              >
                 <span className="nav-symbol">{room.icon}</span>
-                {room.name}
+                <span className="nav-text">{room.name}</span>
                 {profile.industry_id === room.slug && (
                   <span className="suggested-dot" title="Your industry" />
                 )}
@@ -130,18 +190,26 @@ export default function Shell() {
             ))}
             <span className="nav-label">YOUR ACCOUNT</span>
             <NotificationBell />
-            <NavLink to="/app/messages">
+            <NavLink
+              to="/app/messages"
+              aria-label="Private messages"
+              title="Private messages"
+            >
               <MessageCircle size={19} />
-              Private messages
+              <span className="nav-text">Private messages</span>
             </NavLink>
-            <NavLink to="/app/settings">
+            <NavLink to="/app/settings" aria-label="Settings" title="Settings">
               <Settings size={19} />
-              Settings
+              <span className="nav-text">Settings</span>
             </NavLink>
             {admin.data?.admin && (
-              <NavLink to="/app/admin">
+              <NavLink
+                to="/app/admin"
+                aria-label="Moderation"
+                title="Moderation"
+              >
                 <ShieldCheck size={19} />
-                Moderation
+                <span className="nav-text">Moderation</span>
               </NavLink>
             )}
           </nav>
@@ -175,7 +243,7 @@ export default function Shell() {
             <Coffee size={20} />
             <span>Lounge</span>
           </NavLink>
-          <button onClick={() => setOpen(true)}>
+          <button onClick={() => setDiscovering(true)}>
             <Menu size={20} />
             <span>Rooms</span>
           </button>

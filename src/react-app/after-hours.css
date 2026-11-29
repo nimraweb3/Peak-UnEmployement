@@ -92,7 +92,7 @@
 }
 .after-hours .button-primary {
   border-radius: 7px;
-  box-shadow: 0 3px 0 #2439a6;
+  box-shadow: 0 3px 0 #493078;
   padding: 14px 20px;
   min-height: 48px;
   gap: 20px;
@@ -103,11 +103,11 @@
 }
 .after-hours .button-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 0 #2439a6;
+  box-shadow: 0 5px 0 #493078;
 }
 .after-hours .button-primary:active {
   transform: translateY(1px);
-  box-shadow: 0 1px 0 #2439a6;
+  box-shadow: 0 1px 0 #493078;
 }
 .ah-text-link {
   font-size: 14px;
@@ -672,7 +672,7 @@
   background: var(--accent-soft);
   border-radius: 34px;
   position: relative;
-  box-shadow: inset -6px -8px 0 #3652dd12;
+  box-shadow: inset -6px -8px 0 #6845b812;
   transition:
     border-radius 0.3s,
     background 0.3s;
@@ -793,7 +793,7 @@
   }
 }
 [data-theme="dark"] {
-  --action: #9aacff;
+  --action: #c7b3ff;
   --action-text: #11151b;
 }
 [data-theme="dark"] .after-hours .button-primary {
