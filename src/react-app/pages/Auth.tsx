@@ -154,12 +154,12 @@ export default function Auth() {
           {notice && mode === "signup"
             ? "Check your inbox."
             : mode === "signup"
-              ? "Come on in."
+              ? "Come hang out."
               : mode === "forgot"
                 ? "Forgot your password?"
                 : mode === "reset"
                   ? "Choose a new password."
-                  : "Good to have you back."}
+                  : "Back again?"}
         </h1>
         <p>Your login stays private. Your public name is up to you.</p>
         {!supabase && (

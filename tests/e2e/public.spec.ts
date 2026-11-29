@@ -1,6 +1,15 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
+// UI error states must not depend on whether the developer has live credentials.
+test.beforeEach(async ({ page }) => {
+  await page.route("**/api/public/rooms/*/messages*", (route) =>
+    route.fulfill({
+      status: 503,
+      json: { error: "Conversation unavailable for this test." },
+    }),
+  );
+});
 test("chat-first public page, intentional join, keyboard dismissal and room context", async ({
   page,
 }) => {
@@ -19,7 +28,7 @@ test("chat-first public page, intentional join, keyboard dismissal and room cont
   expect(testSession.ok()).toBe(false);
   await expect(page).toHaveTitle(/Peak Unemployment/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "The group chat",
+    "Currently",
   );
   await expect(
     page.getByRole("heading", { name: "Couldn’t load the conversation." }),
@@ -60,7 +69,7 @@ test("responsive screenshots, reflow, accessible themes and modal", async ({
     page.getByRole("heading", { name: "Couldn’t load the conversation." }),
   ).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
-  for (const width of [320, 375, 390, 430, 600, 768, 1280, 1440, 1920]) {
+  for (const width of [320, 375, 390, 430, 600, 768, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: width < 650 ? 844 : 1000 });
     await expect(
       page.getByRole("link", { name: "Sign in", exact: true }),
@@ -86,7 +95,9 @@ test("responsive screenshots, reflow, accessible themes and modal", async ({
   const reports = [];
   for (const theme of ["light", "dark"]) {
     if (theme === "dark")
-      await page.getByRole("radio", { name: "Night Shift", exact: true }).check();
+      await page
+        .getByRole("radio", { name: "Night Shift", exact: true })
+        .check();
     const result = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
@@ -141,7 +152,7 @@ test("public HTML and real not-found status are available before JavaScript", as
 }) => {
   const html = await request.get("/");
   expect(html.status()).toBe(200);
-  expect(await html.text()).toContain("The group chat");
+  expect(await html.text()).toContain("Currently");
   expect(await html.text()).toContain("application/ld+json");
   const privacy = await request.get("/privacy");
   expect(privacy.status()).toBe(200);
@@ -209,6 +220,143 @@ test("system theme follows OS changes and explicit preferences survive reload", 
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
     "content",
-    "#11151B",
+    "#0D0B14",
   );
+});
+
+test("room discovery supports drag, keyboard, list navigation and remembered selection", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const deck = page.getByRole("region", {
+    name: "Discover rooms",
+    exact: true,
+  });
+  await deck.scrollIntoViewIfNeeded();
+  await page.getByRole("button", { name: "Next room", exact: true }).click();
+  await expect(deck.getByRole("heading")).toHaveText("Tech & Software");
+  await deck.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(deck.getByRole("heading")).toHaveText("Design & Creative");
+  const card = page.locator(".deck-card");
+  const box = (await card.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + 110);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 - 150, box.y + 115, {
+    steps: 12,
+  });
+  await page.mouse.up();
+  await expect(deck.getByRole("heading")).toHaveText("Business & Finance");
+  await expect(page).toHaveURL(/\/$/);
+  await page.reload();
+  await expect(deck.getByRole("heading")).toHaveText("Business & Finance");
+  await page.getByRole("button", { name: "List view", exact: true }).click();
+  const list = page.getByRole("navigation", { name: "Industry discovery" });
+  await expect(list.getByRole("link")).toHaveCount(10);
+  await list.getByRole("link", { name: /Tech & Software/ }).click();
+  await expect(page).toHaveURL(/rooms\/tech/);
+  await expect(page.locator("#public-room-title")).toHaveText(
+    "Tech & Software",
+  );
+});
+
+test("touch discovery changes rooms without entering them", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto("http://127.0.0.1:5173/");
+    await expect(
+      page.getByRole("button", { name: "Next room", exact: true }),
+    ).toBeEnabled();
+    await page.locator(".deck-card").scrollIntoViewIfNeeded();
+    const box = (await page.locator(".deck-card").boundingBox())!;
+    const cdp = await context.newCDPSession(page);
+    const start = { x: box.x + box.width * 0.75, y: box.y + 110 };
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [start],
+    });
+    for (let step = 1; step <= 10; step++) {
+      await cdp.send("Input.dispatchTouchEvent", {
+        type: "touchMove",
+        touchPoints: [{ x: start.x - step * 14, y: start.y }],
+      });
+      await page.waitForTimeout(16);
+    }
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+    await expect(page.locator(".deck-card h3")).toHaveText("Tech & Software");
+    await expect(page).toHaveURL(/\/$/);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  } finally {
+    await context.close();
+  }
+});
+
+test("profile and authentication materials remain readable in both themes", async ({
+  page,
+}) => {
+  // Public-profile fixture exercises presentation only; no account is created.
+  await page.route("**/api/users/qa_profile", (route) =>
+    route.fulfill({
+      json: {
+        id: "10000000-0000-4000-8000-000000000001",
+        username: "qa_profile",
+        display_name: "QA profile preview",
+        avatar_seed: "iris-profile",
+        created_at: "2026-11-01T12:00:00Z",
+        bio: "A profile fixture for layout and accessibility checks.",
+        mood: "Taking a breather",
+        profession: "Product Designer",
+        industry_id: "design",
+        public_status: "Between projects",
+        employment_status: null,
+        history: null,
+      },
+    }),
+  );
+  for (const theme of ["light", "dark"]) {
+    await page.goto("/");
+    await expect(
+      page.getByRole("button", { name: "Next room", exact: true }),
+    ).toBeEnabled();
+    await page
+      .getByRole("radio", {
+        name: theme === "dark" ? "Night Shift" : "Day Shift",
+        exact: true,
+      })
+      .check();
+    for (const path of ["/u/qa_profile", "/auth"]) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      for (const width of [320, 390, 768, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+          `${path}, ${theme}, ${width}`,
+        ).toBe(true);
+      }
+      const result = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag22aa"])
+        .analyze();
+      expect(result.violations).toEqual([]);
+      await page.screenshot({
+        path: `docs/screenshots/iris-${path.includes("/u/") ? "profile-fixture" : "auth"}-${theme}.png`,
+      });
+    }
+  }
 });
