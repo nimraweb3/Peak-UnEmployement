@@ -60,7 +60,13 @@ function ChatContent({
   const { reduced, announcements } = usePreferences();
   const qc = useQueryClient();
   const query = useMessages(kind, id);
-  const [content, setContent] = useState("");
+  const [content, setContent] = useState(
+    () => qc.getQueryData<string>(["draft", profile?.id, kind, id]) || "",
+  );
+  useEffect(() => {
+    // Memory only: the session provider clears this cache when identity changes.
+    qc.setQueryData(["draft", profile?.id, kind, id], content);
+  }, [content, id, kind, profile?.id, qc]);
   const [replyTarget, setReplyTarget] = useState<ReplyReference | null>(null);
   const [contextMessage, setContextMessage] = useState<Message | null>(null);
   const [contextError, setContextError] = useState("");
