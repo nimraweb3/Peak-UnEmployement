@@ -4,7 +4,7 @@ export default defineConfig({
   testDir: "tests/e2e",
   testMatch: "demo.spec.ts",
   workers: 1,
-  use: { headless: true },
+  use: { headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || undefined },
   reporter: "list",
   webServer: {
     command: "npx vite --mode demo --host 127.0.0.1 --port 5175 --strictPort",
