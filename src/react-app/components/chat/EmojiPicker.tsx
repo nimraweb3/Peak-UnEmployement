@@ -70,7 +70,28 @@ export function EmojiPicker({
   canInsert: (emoji: string) => boolean;
 }) {
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState<keyof typeof categories>("Faces");
+  const [category, setCategory] = useState<keyof typeof categories | "Recent">(
+    "Faces",
+  );
+  const [recent, setRecent] = useState<string[]>(() => {
+    try {
+      const saved: unknown = JSON.parse(
+        sessionStorage.getItem("pu-recent-emojis") || "[]",
+      );
+      const allowed = Object.values(categories)
+        .flat()
+        .map(([emoji]) => emoji);
+      return Array.isArray(saved)
+        ? saved
+            .filter(
+              (e): e is string => typeof e === "string" && allowed.includes(e),
+            )
+            .slice(0, 12)
+        : [];
+    } catch {
+      return [];
+    }
+  });
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const outside = (event: PointerEvent) => {
@@ -83,7 +104,14 @@ export function EmojiPicker({
     ? Object.values(categories)
         .flat()
         .filter(([, name]) => name.toLowerCase().includes(search.toLowerCase()))
-    : categories[category];
+    : category === "Recent"
+      ? recent.map(
+          (emoji) =>
+            Object.values(categories)
+              .flat()
+              .find((item) => item[0] === emoji)!,
+        )
+      : categories[category];
   return (
     <div
       className="emoji-panel"
@@ -109,13 +137,13 @@ export function EmojiPicker({
         </button>
       </div>
       <div className="emoji-categories" aria-label="Emoji categories">
-        {Object.keys(categories).map((key) => (
+        {["Recent", ...Object.keys(categories)].map((key) => (
           <button
             type="button"
             aria-pressed={category === key && !search}
             key={key}
             onClick={() => {
-              setCategory(key as keyof typeof categories);
+              setCategory(key as keyof typeof categories | "Recent");
               setSearch("");
             }}
           >
@@ -171,13 +199,34 @@ export function EmojiPicker({
             title={label}
             aria-label={label}
             disabled={!canInsert(emoji)}
-            onClick={() => onSelect(emoji)}
+            onClick={() => {
+              const next = [emoji, ...recent.filter((e) => e !== emoji)].slice(
+                0,
+                12,
+              );
+              setRecent(next);
+              try {
+                sessionStorage.setItem(
+                  "pu-recent-emojis",
+                  JSON.stringify(next),
+                );
+              } catch {
+                /* Optional. */
+              }
+              onSelect(emoji);
+            }}
           >
             {emoji}
           </button>
         ))}
       </div>
-      {!items.length && <p>No emojis found. Try “coffee” or “laugh”.</p>}
+      {!items.length && (
+        <p>
+          {category === "Recent" && !search
+            ? "Your recent emojis will appear here."
+            : "No emojis found. Try “coffee” or “laugh”."}
+        </p>
+      )}
     </div>
   );
 }

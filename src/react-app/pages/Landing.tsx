@@ -62,14 +62,17 @@ export default function Landing({
             ) : (
               <PublicConversation slug={slug} onJoin={() => setJoining(true)} />
             )}
-            <div className="demo-join">
-              <button
-                className="button button-primary"
-                onClick={() => setJoining(true)}
-              >
-                Join anonymously to reply
-              </button>
-            </div>
+            {slug === "lounge" &&
+              import.meta.env.VITE_HOMEPAGE_CHAT_MODE !== "live" && (
+                <div className="demo-join">
+                  <button
+                    className="button button-primary"
+                    onClick={() => setJoining(true)}
+                  >
+                    Join anonymously to reply
+                  </button>
+                </div>
+              )}
           </>
         }
       />
