@@ -259,3 +259,30 @@ describe("message composer behavior", () => {
     expect(container.querySelector('a[href^="javascript:"],script')).toBeNull();
   });
 });
+
+it("keeps unsent drafts scoped to the room and clears them after sending", async () => {
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  const panel = (id: string) => (
+    <QueryClientProvider client={client}>
+      <ChatPanel id={id} kind="rooms" title={id} />
+    </QueryClientProvider>
+  );
+  const view = render(panel("lounge"));
+  fireEvent.change(screen.getByLabelText("Message", { exact: true }), {
+    target: { value: "My unfinished thought" },
+  });
+  view.rerender(panel("tech"));
+  expect(screen.getByLabelText("Message", { exact: true })).toHaveValue("");
+  view.rerender(panel("lounge"));
+  expect(screen.getByLabelText("Message", { exact: true })).toHaveValue(
+    "My unfinished thought",
+  );
+  vi.mocked(api).mockResolvedValue({});
+  fireEvent.click(screen.getByRole("button", { name: "Send message" }));
+  await waitFor(() => expect(api).toHaveBeenCalled());
+  view.rerender(panel("tech"));
+  view.rerender(panel("lounge"));
+  expect(screen.getByLabelText("Message", { exact: true })).toHaveValue("");
+});
