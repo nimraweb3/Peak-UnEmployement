@@ -53,7 +53,7 @@ export function Preferences({ children }: { children: ReactNode }) {
       );
       document
         .querySelector('meta[name="theme-color"]')
-        ?.setAttribute("content", resolved === "dark" ? "#11151B" : "#F8F7F2");
+        ?.setAttribute("content", resolved === "dark" ? "#0D0B14" : "#F5F2FA");
     };
     apply();
     media.addEventListener("change", apply);

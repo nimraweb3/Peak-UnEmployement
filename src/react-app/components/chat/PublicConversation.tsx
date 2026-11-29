@@ -170,7 +170,7 @@ function GuestFeed({ slug, onJoin }: { slug: string; onJoin: () => void }) {
     <>
       <div className="feed-status">
         <span
-          className={`connection-dot ${query.error || !online ? "disconnected" : ""}`}
+          className={`connection-dot ${query.error || !online || query.isPending ? "disconnected" : ""}`}
           aria-hidden="true"
         />
         {status}
@@ -267,7 +267,9 @@ function GuestFeed({ slug, onJoin }: { slug: string; onJoin: () => void }) {
                         {timeLabel(message.created_at)}
                       </time>
                     </div>
-                    <MessageBubble deleted={!!message.deleted_at}>{message.content}</MessageBubble>
+                    <MessageBubble deleted={!!message.deleted_at}>
+                      {message.content}
+                    </MessageBubble>
                     {!message.deleted_at && message.reactions.length > 0 && (
                       <div className="reactions">
                         {message.reactions.map((r) => (
