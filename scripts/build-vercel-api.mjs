@@ -2,7 +2,7 @@ import { build } from "esbuild";
 
 await build({
   entryPoints: ["src/vercel-entry.ts"],
-  outfile: ".vercel/api-bundle.mjs",
+  outfile: "server-build/api-bundle.mjs",
   bundle: true,
   platform: "node",
   banner: { js: 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url);' },

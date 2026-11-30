@@ -139,3 +139,6 @@ CHAT-ENHANCEMENTS.md
 /docs/threat-model.md
 /docs/verification-report.md
 /docs/verification.md
+
+# Generated Node function bundle
+/server-build/

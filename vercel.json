@@ -10,7 +10,7 @@
   "functions": {
     "api/index.mjs": {
       "maxDuration": 60,
-      "includeFiles": ".vercel/api-bundle.mjs"
+      "includeFiles": "server-build/api-bundle.mjs"
     }
   },
   "routes": [
