@@ -7,7 +7,6 @@ await build({
   platform: "node",
   format: "esm",
   target: "node24",
-  packages: "external",
   jsx: "automatic",
 });
 console.log("Bundled Vercel API for Node.js.");
