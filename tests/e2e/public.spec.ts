@@ -239,12 +239,16 @@ test("room discovery supports drag, keyboard, list navigation and remembered sel
   await page.keyboard.press("ArrowRight");
   await expect(deck.getByRole("heading")).toHaveText("Design & Creative");
   const card = page.locator(".deck-card");
+  await card.scrollIntoViewIfNeeded();
   const box = (await card.boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + 110);
   await page.mouse.down();
-  await page.mouse.move(box.x + box.width / 2 - 150, box.y + 115, {
-    steps: 12,
-  });
+  // Motion samples gestures on animation frames. Unpaced synthetic moves can
+  // coalesce into one event on fast CI runners and never start the drag.
+  for (let step = 1; step <= 12; step++) {
+    await page.mouse.move(box.x + box.width / 2 - step * 12.5, box.y + 110);
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+  }
   await page.mouse.up();
   await expect(deck.getByRole("heading")).toHaveText("Business & Finance");
   await expect(page).toHaveURL(/\/$/);

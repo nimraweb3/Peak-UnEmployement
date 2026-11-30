@@ -16,7 +16,7 @@ configFile.data = JSON.stringify(config);
 function add(file) {
   files.push({ file: file.replaceAll('\\', '/'), data: fs.readFileSync(file, 'utf8') });
 }
-const bundled = await build({ entryPoints: ['api/index.ts'], bundle: true, write: false,
+const bundled = await build({ entryPoints: ['src/vercel-entry.ts'], bundle: true, write: false,
   platform: 'node', format: 'esm', target: 'node24', packages: 'external', jsx: 'automatic' });
 files.push({file:'api/index.mjs',data:bundled.outputFiles[0].text});
 for (const file of ['package.json', 'package-lock.json']) add(file);

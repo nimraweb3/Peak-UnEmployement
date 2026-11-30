@@ -1,4 +1,4 @@
-import api from '../src/worker/index';
+import api from './worker/index';
 
 // Same-origin Vercel entry. Authentication and per-user database rate limits
 // remain in the shared API; no proxy credential is sent to the browser.

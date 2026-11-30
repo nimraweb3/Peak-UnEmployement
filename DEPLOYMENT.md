@@ -18,15 +18,15 @@ git push origin main
 ```
 
 GitHub Actions also runs dependency auditing and public browser/accessibility
-tests. It does not deploy a second copy. Until GitHub Deployment Checks or branch
-protection are enabled, the separate Actions result does not gate Vercel; the
-checks inside `build:vercel` do. Verify Actions before merging feature branches.
+tests. It does not deploy a second copy. Vercel requires the GitHub `checks` job
+to pass before promoting a production deployment. Build checks run inside
+`build:vercel` as well. Verify previews and Actions before merging feature branches.
 
 ## Configuration
 
 `vercel.json` serves only `dist/client`, maps private frontend routes to their
 shells, preserves real 404s and security headers, and routes `/api/*` to the
-shared Hono API in `api/index.ts`. No separate API release is necessary.
+shared Hono API in `api/index.mjs` (bundled from `src/vercel-entry.ts`). No separate API release is necessary.
 The Cloudflare build output is never published to Vercel.
 
 Production environment variables:

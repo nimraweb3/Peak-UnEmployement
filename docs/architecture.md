@@ -5,7 +5,7 @@ Current source review: November 22, 2026. The deployed layout is Vercel frontend
 ```mermaid
 flowchart LR
   B[Browser: React and TanStack Query] --> A[Supabase Auth]
-  B -->|Bearer token| H[Vercel api/index.ts → Hono]
+  B -->|Bearer token| H[Vercel api/index.mjs → Hono]
   H -->|Publishable key plus caller JWT| D[(PostgreSQL RLS and RPCs)]
   H -->|Server-only privileged media operations| S[Supabase Storage]
   D --> R[Realtime Postgres Changes]
@@ -49,7 +49,7 @@ The browser crops an image with Canvas. The API accepts bounded JPEG input, deco
 
 | Entry | Role |
 |---|---|
-| `api/index.ts` | Active same-origin Vercel function; supplies server environment to Hono. |
+| `api/index.mjs` | Active same-origin Vercel function; supplies server environment to Hono. |
 | `src/worker/index.ts` | Shared Hono API and optional Worker public-page renderer. |
 | `server.ts` + `vercel.backend.json` | Alternate API-only Node layout with exact CORS origin and proxy-secret gate. |
 | `wrangler.jsonc` | Worker deployment, assets, observability and NETWORK_LIMITER binding. |

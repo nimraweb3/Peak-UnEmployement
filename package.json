@@ -15,7 +15,7 @@
     "format": "prettier --write src tests docs *.json *.ts *.js *.md",
     "test:internal": "playwright test --config playwright.demo.config.ts",
     "setup": "node scripts/setup.mjs",
-    "build:vercel": "node scripts/check-secrets.mjs && npm run lint && npm test && npm run build"
+    "build:vercel": "node scripts/check-secrets.mjs && npm run lint && npm test && npm run build && node scripts/build-vercel-api.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.1",

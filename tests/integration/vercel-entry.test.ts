@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import entry from '../../api/index';
+import entry from '../../src/vercel-entry';
 afterEach(() => vi.unstubAllEnvs());
 describe('Vercel same-origin API', () => {
   it('serves health without exposing server secrets', async () => {
