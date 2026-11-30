@@ -31,7 +31,7 @@ test("production guidelines navigation and direct refresh", async ({page}) => {
   await expect(page.getByRole("heading", {level:1})).toHaveText("A few ground rules.");
   await expect(page).toHaveTitle(/Community Guidelines/);
 });
-test("public demo and both shifts reflow with no axe violations", async ({page}) => {
+test("public conversation and both shifts reflow with no axe violations", async ({page}) => {
   test.setTimeout(300000);
   mkdirSync("docs/audits",{recursive:true}); mkdirSync("docs/screenshots",{recursive:true});
   const results = [];
@@ -49,12 +49,8 @@ test("public demo and both shifts reflow with no axe violations", async ({page})
   }
   writeFileSync("docs/audits/ux-public-axe.json",JSON.stringify(results,null,2));
   expect(results.flatMap(r=>r.violations.map(v=>({width:r.width,theme:r.theme,id:v.id,nodes:v.nodes.map(n=>n.target)})))).toEqual([]);
-  await page.getByRole("button",{name:"Play demo",exact:true}).click();
-  await expect(page.getByText(/Got rejected from a job/)).toBeVisible();
-  await page.getByRole("button",{name:"Pause demo"}).click();
-  await page.getByRole("button",{name:"Replay demo"}).click();
-  await page.getByRole("button",{name:"Skip demonstration"}).click();
   await expect(page.getByLabel("Fictional conversation")).toHaveCount(0);
+  await expect(page.locator(".ah-conversation")).toBeVisible();
 });
 test("auth and legal pages render accessibly; guest workspace is protected", async ({page}) => {
   test.setTimeout(300000);

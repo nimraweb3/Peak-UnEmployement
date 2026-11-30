@@ -245,6 +245,10 @@ body {
   gap: 8px;
   font-size: 13px;
 }
+.room-discovery {
+  /* Rotated cards and drag gestures stay inside their discovery viewport. */
+  overflow-x: clip;
+}
 .deck-stage {
   position: relative;
   max-width: 740px;

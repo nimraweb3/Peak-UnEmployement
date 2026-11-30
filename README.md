@@ -14,7 +14,7 @@ A place for job seekers and people between jobs to talk without a public real na
 - Profiles with optional bios, mood, profession, avatar/banner uploads and employment visibility controls.
 - Anonymous signup, Google sign-in integration, Day Shift/Night Shift and keyboard-accessible controls.
 
-The homepage has a labeled, opt-in fictional chat demo. Industry feeds use real data. Viewing a page does not create an account.
+Production shows live public chat previews. A labeled fictional illustration is available for unconfigured development. Viewing a page does not create an account.
 
 ## Under the hood
 
@@ -50,9 +50,9 @@ npm run build
 node scripts/check-secrets.mjs
 ```
 
-For browser tests, install Chromium with `npx playwright install chromium`. `npm run test:e2e` expects an unconfigured local environment; `npm run test:internal` uses an isolated fixture server. See [test environments](docs/README.md).
+For browser tests, install Chromium with `npx playwright install chromium`. `npm run test:e2e` uses deterministic public API fixtures; `npm run test:internal` uses an isolated fixture server. See [test environments](docs/README.md).
 
-The production build writes public assets to `dist/client`. Vercel releases use `scripts/package-vercel-fullstack.mjs`; `npm run deploy` targets the alternative Cloudflare Worker deployment. Do not publish the entire `dist` directory, which may contain local Worker environment artifacts.
+The production build writes public assets to `dist/client`. Vercel builds automatically from GitHub using `vercel.json`; see [deployment](DEPLOYMENT.md). `npm run deploy` targets the alternative Cloudflare Worker deployment. Do not publish the entire `dist` directory, which may contain local Worker environment artifacts.
 
 ## Project layout
 
@@ -71,7 +71,7 @@ tests/          Unit, database/API and browser tests
 
 Email registration and recovery remain disabled until a sender domain and SMTP delivery are configured. Google is integrated, but full consent/callback testing is still outstanding. Live two-user notification delivery and signed-in device checks also need acceptance testing.
 
-Public posts are readable without signing in. Private messages are access-controlled, not end-to-end encrypted. Shared Vercel network rate limiting, scheduled media cleanup, monitoring and backup restore drills remain operational work. The latest recorded mobile Lighthouse performance score was 82; the 90+ target is not yet met.
+Public posts are readable without signing in. Private messages are access-controlled, not end-to-end encrypted. Shared Vercel network rate limiting, scheduled media cleanup, monitoring and backup restore drills remain operational work. The latest local mobile Lighthouse performance score was 89; the 90+ target is not yet met.
 
 ## Contributing and license
 
