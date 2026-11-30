@@ -5,6 +5,8 @@ await build({
   outfile: ".vercel/api-bundle.mjs",
   bundle: true,
   platform: "node",
+  banner: { js: 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url);' },
+  define: { "process.env.NODE_ENV": '"production"' },
   format: "esm",
   target: "node24",
   jsx: "automatic",
