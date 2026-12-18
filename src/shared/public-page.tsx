@@ -319,7 +319,7 @@ export function PublicPage({
         </section>
         <section className="ah-invitation">
           <div>
-            <span className="ah-section-label">Pull up a chair.</span>
+            <span className="ah-section-label">Your first message can be just a hello.</span>
             <h2>Still here? Come say hi.</h2>
           </div>
           <a
