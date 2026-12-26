@@ -167,7 +167,7 @@ body {
   align-items: center;
   min-height: 44px;
   border-bottom: 3px solid transparent;
-  color: var(--muted);
+  color: var(--subtle);
 }
 .room-strip > nav a:is([aria-current], :hover) {
   color: var(--accent);
