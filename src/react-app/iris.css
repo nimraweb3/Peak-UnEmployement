@@ -691,17 +691,18 @@ body {
   .ah-arrival {
     grid-template-columns: 1fr;
     gap: 28px;
-    padding-block: 38px 50px;
+    padding-block: 24px 44px;
   }
   .ah-intro h1 {
-    font-size: clamp(42px, 8.5vw, 64px);
+    max-width: none;
+    font-size: clamp(35px, 10vw, 58px);
   }
   .ah-intro h1 br:first-of-type {
     display: initial;
   }
   .coffee-break {
-    width: 190px;
-    margin: 14px auto 0;
+    width: 160px;
+    margin: 10px auto 0;
   }
   .ah-lede {
     max-width: 40ch;
@@ -877,6 +878,11 @@ body {
   }
   .profile-banner {
     min-height: 135px;
+  }
+}
+@media (max-width: 360px) {
+  .coffee-break {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
