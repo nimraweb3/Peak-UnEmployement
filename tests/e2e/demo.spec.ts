@@ -44,6 +44,14 @@ test("demo identities, persisted chat, reactions, consent and blocking", async (
       other = (await call(b, "/me")).data;
     const rooms = (await call(a, "/rooms")).data;
     const room = rooms.find((r: { slug: string }) => r.slug === "lounge").id;
+    await b.setViewportSize({ width: 390, height: 844 });
+    const mobileText = "Mobile send " + Date.now();
+    await b.getByLabel("Message", { exact: true }).fill(mobileText);
+    await b.getByRole("button", { name: "Send message", exact: true }).click();
+    await expect(b.getByLabel("Message", { exact: true })).toHaveValue("");
+    await expect(a.getByText(mobileText, { exact: true })).toBeVisible({
+      timeout: 10000,
+    });
     const draft = "Emoji check " + Date.now();
     const text = draft + "😀";
     await a.getByLabel("Message", { exact: true }).fill(draft);

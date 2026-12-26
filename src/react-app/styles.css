@@ -3945,9 +3945,6 @@ textarea {
   .bottom-nav button {
     font-size: 11px;
   }
-  .app-shell:has(.composer textarea:focus) .bottom-nav {
-    display: none;
-  }
   .sidebar {
     display: none;
   }
