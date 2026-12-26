@@ -692,6 +692,25 @@ body {
     gap: 36px;
   }
 }
+@media (min-width: 761px) and (max-width: 960px) {
+  .after-hours .ah-conversation {
+    height: 740px;
+  }
+  .after-hours .public-room-header h2 {
+    font-size: 18px;
+  }
+  .after-hours .guest-composer {
+    margin-inline: 10px;
+    padding-left: 10px;
+    gap: 6px;
+  }
+}
+@media (max-width: 960px) {
+  .after-hours .guest-composer > .button {
+    padding-inline: 10px;
+    white-space: nowrap;
+  }
+}
 @media (max-width: 760px) {
   .ah-arrival {
     grid-template-columns: 1fr;
