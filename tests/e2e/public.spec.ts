@@ -220,7 +220,7 @@ test("system theme follows OS changes and explicit preferences survive reload", 
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
     "content",
-    "#0D0B14",
+    "#101C19",
   );
 });
 
