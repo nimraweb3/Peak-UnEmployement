@@ -38,11 +38,7 @@ export default function Room() {
         <header className="room-header">
           <span className="room-symbol">{room.icon}</span>
           <div>
-            <span className="eyebrow">
-              {slug === "lounge"
-                ? "THE UNEMPLOYMENT LOUNGE"
-                : "YOUR INDUSTRY ROOM"}
-            </span>
+            <span className="eyebrow">Public room</span>
             <h1>{room.name}</h1>
             <p>{roomDescriptions[slug] || room.description}</p>
           </div>

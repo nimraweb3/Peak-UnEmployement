@@ -536,24 +536,26 @@ body {
 .public-message .message-bubble {
   border-color: color-mix(in srgb, var(--border) 65%, transparent);
   box-shadow: inset 0 1px 0 var(--glass-glint);
-  border-radius: 6px 22px 22px;
+  border-radius: 4px 16px 16px;
 }
 .message-own .message-bubble {
-  border-radius: 22px 6px 22px 22px;
+  border-radius: 16px 4px 16px 16px;
+  background: var(--accent-soft);
 }
 .composer-area {
   border-top: 0;
   background: var(--surface-chat);
 }
 .composer {
-  border-radius: 22px;
+  border-radius: 16px;
   border: 1px solid var(--control-border);
   background: var(--surface);
-  box-shadow:
-    inset 0 1px 0 var(--glass-glint),
-    -5px 0 18px var(--iris-light),
-    5px 0 18px var(--iris-blue);
+  box-shadow: 0 4px 14px #132e2410;
   padding: 8px;
+}
+.composer:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 .composer textarea {
   background: transparent;
