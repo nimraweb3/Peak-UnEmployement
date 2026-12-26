@@ -34,6 +34,14 @@ test("chat-first public page, intentional join, keyboard dismissal and room cont
     page.getByRole("heading", { name: "Couldn’t load the conversation." }),
   ).toBeVisible();
   expect(auth).toEqual([]);
+  const quickRooms = page.getByRole("navigation", { name: "Quick rooms" });
+  await quickRooms.getByRole("link", { name: "Design" }).click();
+  await expect(page.locator("#public-room-title")).toHaveText(
+    "Design & Creative",
+  );
+  await expect(
+    quickRooms.getByRole("link", { name: "Design" }),
+  ).toHaveAttribute("aria-current", "page");
   await page.locator(".ah-room-switcher summary").click();
   await page
     .getByRole("navigation", { name: "Public chatrooms" })
