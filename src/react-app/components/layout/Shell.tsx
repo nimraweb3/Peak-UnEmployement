@@ -171,6 +171,15 @@ export default function Shell() {
               <Coffee size={19} />
               <span className="nav-text">Main Lounge</span>
             </NavLink>
+            <NotificationBell />
+            <NavLink
+              to="/app/messages"
+              aria-label="Private messages"
+              title="Private messages"
+            >
+              <MessageCircle size={19} />
+              <span className="nav-text">Private messages</span>
+            </NavLink>
             <button
               className="discover-nav"
               aria-label="Discover rooms"
@@ -212,15 +221,6 @@ export default function Shell() {
               </NavLink>
             ))}
             <span className="nav-label">YOUR ACCOUNT</span>
-            <NotificationBell />
-            <NavLink
-              to="/app/messages"
-              aria-label="Private messages"
-              title="Private messages"
-            >
-              <MessageCircle size={19} />
-              <span className="nav-text">Private messages</span>
-            </NavLink>
             <NavLink to="/app/settings" aria-label="Settings" title="Settings">
               <Settings size={19} />
               <span className="nav-text">Settings</span>
