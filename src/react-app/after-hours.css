@@ -792,13 +792,6 @@
     transform: none;
   }
 }
-[data-theme="dark"] {
-  --action: #ff9869;
-  --action-text: #11151b;
-}
-[data-theme="dark"] .after-hours .button-primary {
-  box-shadow: 0 3px 0 #586ac5;
-}
 [data-theme="dark"] .ah-object-back {
   opacity: 0.8;
 }

@@ -596,9 +596,9 @@ body {
 }
 @media (max-width: 650px) {
   .ah-header {
-    margin-top: 12px;
-    padding: 12px 14px;
-    border-radius: 18px;
+    margin-top: 0;
+    padding: 12px 0;
+    border-radius: 0;
     gap: 10px;
     flex-wrap: wrap;
   }
@@ -818,6 +818,7 @@ body {
 }
 .ah-arrival .ah-intro {
   grid-column: 1/-1;
+  width: auto;
   max-width: none;
   margin-inline: calc(-1 * clamp(18px, 4vw, 64px));
   padding: clamp(34px, 3.7vw, 62px) clamp(18px, 4vw, 64px);
@@ -956,7 +957,7 @@ body {
   .ah-arrival .ah-intro {
     background-size:
       100% 100%,
-      auto 88%;
+      auto 100%;
     background-position:
       center,
       66% bottom;
@@ -1023,5 +1024,91 @@ body {
   }
   .ah-signin {
     padding: 4px 8px;
+  }
+}
+
+/* Keep the skyline at the edges so that message contrast is stable. */
+@media (min-width: 961px) {
+  .app-shell:has(.room-layout) {
+    padding: clamp(12px, 2vw, 34px);
+    background: #100f0e url("/brand/skyline.webp") center / cover;
+  }
+  .app-shell:has(.room-layout) .sidebar {
+    border-radius: 18px 0 0 18px;
+    background: color-mix(in srgb, var(--surface-nav) 94%, transparent);
+  }
+  .app-main:has(.room-layout) {
+    border-radius: 0 18px 18px 0;
+  }
+}
+.app-shell .avatar,
+.app-shell .avatar-button,
+.public-message .avatar {
+  border-radius: 50%;
+}
+.room-main .room-header {
+  background: var(--surface-chat);
+  padding-block: 20px;
+}
+.room-header .room-symbol {
+  display: none;
+}
+.room-header .eyebrow {
+  color: var(--accent);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.message-own .message-actions {
+  left: 8px;
+  right: auto;
+}
+.message-own .message-body > .message-bubble {
+  background: var(--action);
+  color: var(--action-text);
+  border-color: transparent;
+}
+.message-own .message-bubble a {
+  color: inherit;
+  text-decoration: underline;
+}
+.message-body > .message-bubble {
+  max-width: min(62ch, 100%);
+  line-height: 1.5;
+  padding: 10px 15px;
+}
+.message .message-meta {
+  margin-bottom: 5px;
+}
+.message .message-meta time {
+  font-size: 12px;
+}
+.chat-panel .composer {
+  border-radius: 14px;
+  box-shadow: none;
+}
+.composer .button {
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+}
+@media (max-width: 767px), (hover: none) {
+  .message.message-own {
+    padding-left: 46px;
+    padding-right: 10px;
+  }
+  .message-own .message-actions[data-open="true"] .message-action-buttons {
+    left: 0;
+    right: auto;
+  }
+  .room-main .room-header {
+    padding-block: 12px;
+  }
+  .room-main .room-header h1 {
+    font-size: 22px;
+  }
+  .message-body > .message-bubble {
+    padding: 9px 12px;
   }
 }
