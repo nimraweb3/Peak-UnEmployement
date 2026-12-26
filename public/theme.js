@@ -1,5 +1,5 @@
 (() => {
-  let preference = "light";
+  let preference = "dark";
   const media = matchMedia("(prefers-color-scheme: dark)");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const apply = () => {
@@ -18,7 +18,7 @@
     );
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", dark ? "#101C19" : "#F7F5ED");
+      ?.setAttribute("content", dark ? "#0E0E10" : "#F9F6F2");
   };
   apply();
   media.addEventListener("change", apply);

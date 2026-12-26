@@ -102,10 +102,12 @@ test("responsive screenshots, reflow, accessible themes and modal", async ({
   await page.setViewportSize({ width: 1440, height: 1000 });
   const reports = [];
   for (const theme of ["light", "dark"]) {
-    if (theme === "dark")
-      await page
-        .getByRole("radio", { name: "Night Shift", exact: true })
-        .check();
+    await page
+      .getByRole("radio", {
+        name: theme === "dark" ? "Night Shift" : "Day Shift",
+        exact: true,
+      })
+      .check();
     const result = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
@@ -213,9 +215,10 @@ test("isolated guest fixtures: empty, populated, safe text, and gated reactions"
 test("system theme follows OS changes and explicit preferences survive reload", async ({
   page,
 }) => {
-  await page.emulateMedia({ colorScheme: "dark" });
+  await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.emulateMedia({ colorScheme: "dark" });
   await expect(
     page.getByRole("heading", { name: "Couldn’t load the conversation." }),
   ).toBeVisible();
@@ -228,7 +231,7 @@ test("system theme follows OS changes and explicit preferences survive reload", 
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
     "content",
-    "#101C19",
+    "#0E0E10",
   );
 });
 

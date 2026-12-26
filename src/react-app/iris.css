@@ -1,6 +1,6 @@
 :root {
-  --glass-surface: #fffef9;
-  --glass-edge: #b2c7ba;
+  --glass-surface: #fffdfa;
+  --glass-edge: #d9cdc6;
   --glass-glint: #ffffffc2;
   --iris-light: #52978019;
   --iris-blue: #f6b65015;
@@ -8,8 +8,8 @@
   --radius-bubble: 22px;
 }
 [data-theme="dark"] {
-  --glass-surface: #182a25;
-  --glass-edge: #456158;
+  --glass-surface: #19191e;
+  --glass-edge: #434147;
   --glass-glint: #e6d9ff24;
   --iris-light: #498e741c;
   --iris-blue: #f6b65010;
@@ -139,7 +139,7 @@ body {
 }
 .ah-chat-label {
   background: #114f43;
-  color: #fffef9;
+  color: #fffdfa;
   border-radius: 17px 17px 0 0;
   padding-block: 12px;
 }

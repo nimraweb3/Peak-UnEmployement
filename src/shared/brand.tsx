@@ -6,19 +6,12 @@ export function BrandMark({ className = "" }: { className?: string }) {
       fill="none"
       aria-hidden="true"
     >
-      <path d="M5 8h26a7 7 0 0 1 7 7v16H20L9 40v-9H5V8Z" fill="currentColor" />
+      <circle cx="24" cy="24" r="23" fill="#ff621f" />
       <path
-        d="m13 24 8-10 6 7 5-5 8 12"
-        stroke="var(--logo-cutout, #fff)"
-        strokeWidth="4"
-        strokeLinejoin="round"
+        d="M11 21v6m6-12v18m7-23v28m7-21v14m6-10v6"
+        stroke="#120f0c"
+        strokeWidth="3.4"
         strokeLinecap="round"
-      />
-      <path
-        d="M38 9h5v27H29l-7 6v-6"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinejoin="round"
       />
     </svg>
   );

@@ -15,8 +15,8 @@ const Context = createContext({
   setAnnouncements: (_v: boolean) => {},
 });
 export function Preferences({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState("light");
-  const [resolvedTheme, setResolvedTheme] = useState("light");
+  const [theme, setTheme] = useState("dark");
+  const [resolvedTheme, setResolvedTheme] = useState("dark");
   const [reduced, setReduced] = useState(false);
   const [systemReduced, setSystemReduced] = useState(false);
   const [announcements, setAnnouncements] = useState(false);
@@ -30,7 +30,7 @@ export function Preferences({ children }: { children: ReactNode }) {
       }
     };
     const saved = read("pu-theme");
-    setTheme(saved === "dark" || saved === "system" ? saved : "light");
+    setTheme(saved === "light" || saved === "system" ? saved : "dark");
     setReduced(
       read("pu-reduced") === "true" ||
         matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -53,7 +53,7 @@ export function Preferences({ children }: { children: ReactNode }) {
       );
       document
         .querySelector('meta[name="theme-color"]')
-        ?.setAttribute("content", resolved === "dark" ? "#101C19" : "#F7F5ED");
+        ?.setAttribute("content", resolved === "dark" ? "#0E0E10" : "#F9F6F2");
     };
     apply();
     media.addEventListener("change", apply);
