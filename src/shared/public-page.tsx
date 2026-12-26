@@ -32,7 +32,7 @@ export function PublicPage({
   onJoin,
   onRoom,
   onTheme,
-  theme = "light",
+  theme = "dark",
 }: {
   slug?: string;
   chat?: ReactNode;
@@ -98,22 +98,11 @@ export function PublicPage({
           aria-label="Peak Unemployment community"
         >
           <div className="ah-intro">
-            <div className="ah-kicker">
-              <span className="ah-small-mark" aria-hidden="true">
-                ↳
-              </span>{" "}
-              The group chat between jobs
-            </div>
-            <h1>
-              Currently
-              <br />
-              unemployed.
-              <br />
-              <span>Currently online.</span>
-            </h1>
+            <h1>The Unemployment Lounge</h1>
             <p className="ah-lede">
-              Swap interview stories, ask for advice, or just listen in. No real
-              name needed.
+              A late-night social club for people between jobs.
+              <br />
+              Chat, vent, share leads, or just hang out.
             </p>
             <div className="ah-actions">
               <a
@@ -124,62 +113,49 @@ export function PublicPage({
                 {member ? "Back to the lounge" : "Join anonymously"}
                 <span aria-hidden="true">↗</span>
               </a>
-              <a href="#public-room-title" className="ah-text-link">
-                Read the room <span aria-hidden="true">↓</span>
-              </a>
             </div>
-            <svg
-              className="coffee-break"
-              viewBox="0 0 410 150"
-              aria-hidden="true"
-              fill="none"
-              stroke="#183930"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="201" cy="80" r="69" fill="#ffcf65" stroke="none" />
-              <path d="M20 136h369" stroke="currentColor" />
-              <path
-                d="M145 124C94 134 42 121 57 98s52 9 31 10"
-                strokeWidth="21"
-              />
-              <path
-                d="M145 124C94 134 42 121 57 98s52 9 31 10"
-                strokeWidth="15"
-                stroke="#f48a4b"
-              />
-              <path
-                fill="#f48a4b"
-                d="M112 134c-6-45 30-87 92-60l9-45 28 25 31-22 4 50c5 34-16 53-49 53Z"
-              />
-              <path
-                d="m143 81 7 13m4-18 6 11m68-32 3 9m7-9 1 9m8-9-1 9"
-                strokeWidth="6"
-              />
-              <path d="M218 81q7 9 14 0m21 0q7 9 13 0m-27 8 4 3 4-3Zm-6 6q-4 6-10 1m10-1q5 6 10 1m-35-5-18-3m18 9-16 3m67-9 18-3m-18 9 16 4" />
-              <path
-                fill="#fff9eb"
-                d="M176 135c0-24 34-24 34 0Zm76 0c0-24 34-24 34 0Z"
-              />
-              <path fill="#236f59" d="M191 128h67l-6 8H105L87 66h89Z" />
-              <path
-                d="M135 90q-12-10-12 2 0 7 16 15 11-12 8-18-5-7-12 1"
-                fill="#fff9eb"
-              />
-              <path d="M348 102c27-10 24 23-4 19" strokeWidth="6" />
-              <path fill="#fff9eb" d="M301 94h50l-6 41h-38Z" />
-              <path d="M318 112q8 10 16 0" />
-              <path
-                className="steam"
-                stroke="currentColor"
-                d="M317 81c-16-16 15-15 0-32m16 32c-12-12 12-13 2-23"
-              />
-              <path
-                stroke="currentColor"
-                d="M63 40v20m-10-10h20m300 15v12m-6-6h12M152 32l-7-13m16 8 2-15"
-              />
-            </svg>
+          </div>
+          <div className="room-strip">
+            <h2>Rooms</h2>
+            <nav aria-label="Quick rooms">
+              {[
+                { slug: "lounge", name: "Main Lounge", icon: "☕" },
+                ...industries,
+              ].map(({ slug: id, name, icon }) => (
+                <a
+                  key={id}
+                  href={id === "lounge" ? "/" : "/rooms/" + id}
+                  aria-current={slug === id ? "page" : undefined}
+                  onClick={(e) => changeRoom(e, id)}
+                >
+                  <span aria-hidden="true">{icon}</span>
+                  {name}
+                  <span aria-hidden="true">›</span>
+                </a>
+              ))}
+            </nav>
+            <details className="ah-room-switcher">
+              <summary>
+                All rooms <span aria-hidden="true">⌄</span>
+              </summary>
+              <nav aria-label="Public chatrooms">
+                {[
+                  { slug: "lounge", name: "The main lounge" },
+                  ...industries,
+                ].map((r) => (
+                  <a
+                    key={r.slug}
+                    href={r.slug === "lounge" ? "/" : "/rooms/" + r.slug}
+                    aria-current={slug === r.slug ? "page" : undefined}
+                    onClick={(e) => changeRoom(e, r.slug)}
+                  >
+                    <span aria-hidden="true">#</span>
+                    {r.name}
+                    {slug === r.slug && <span aria-hidden="true">✓</span>}
+                  </a>
+                ))}
+              </nav>
+            </details>
           </div>
           <section
             className="home-chat ah-conversation"
@@ -187,59 +163,19 @@ export function PublicPage({
           >
             <div className="ah-chat-label">
               <span>
-                <i aria-hidden="true" /> The conversation
+                <i aria-hidden="true" /> Public conversation
               </span>
               <a href="/community-guidelines">House rules ↗</a>
             </div>
             <header className="public-room-header">
               <div className="ah-room-symbol" aria-hidden="true">
-                #
+                {industries.find((r) => r.slug === slug)?.icon || "☕"}
               </div>
               <div>
                 <h2 id="public-room-title">{room}</h2>
                 <p>{roomDescriptions[slug]}</p>
               </div>
             </header>
-            <div className="room-strip">
-              <nav aria-label="Quick rooms">
-                {[
-                  ["lounge", "Lounge"],
-                  ["tech", "Tech"],
-                  ["design", "Design"],
-                ].map(([id, label]) => (
-                  <a
-                    key={id}
-                    href={id === "lounge" ? "/" : "/rooms/" + id}
-                    aria-current={slug === id ? "page" : undefined}
-                    onClick={(e) => changeRoom(e, id)}
-                  >
-                    {label}
-                  </a>
-                ))}
-              </nav>
-              <details className="ah-room-switcher">
-                <summary>
-                  All rooms <span aria-hidden="true">⌄</span>
-                </summary>
-                <nav aria-label="Public chatrooms">
-                  {[
-                    { slug: "lounge", name: "The main lounge" },
-                    ...industries,
-                  ].map((r) => (
-                    <a
-                      key={r.slug}
-                      href={r.slug === "lounge" ? "/" : "/rooms/" + r.slug}
-                      aria-current={slug === r.slug ? "page" : undefined}
-                      onClick={(e) => changeRoom(e, r.slug)}
-                    >
-                      <span aria-hidden="true">#</span>
-                      {r.name}
-                      {slug === r.slug && <span aria-hidden="true">✓</span>}
-                    </a>
-                  ))}
-                </nav>
-              </details>
-            </div>
             <div className="public-chat-content" data-nosnippet="">
               {chat || (
                 <>

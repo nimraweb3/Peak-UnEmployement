@@ -62,147 +62,6 @@ body {
 .ah-header-actions {
   gap: 18px;
 }
-.ah-arrival {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(30px, 5vw, 78px);
-  padding-block: 46px 64px;
-  align-items: center;
-}
-.ah-intro {
-  padding: 0;
-}
-.ah-kicker {
-  font-size: 13px;
-}
-.ah-small-mark {
-  color: var(--accent);
-}
-.ah-intro h1 {
-  font-size: clamp(44px, 5.1vw, 76px);
-  font-weight: 600;
-  line-height: 1.01;
-  letter-spacing: -0.065em;
-  margin: 26px 0;
-}
-.ah-intro h1 > span {
-  font:
-    italic 1.04em/1.06 Georgia,
-    serif;
-  letter-spacing: -0.055em;
-  color: var(--accent);
-}
-.ah-lede {
-  max-width: 34ch;
-  line-height: 1.65;
-  font-size: 17px;
-}
-.after-hours .button-primary {
-  border-radius: 14px;
-  box-shadow:
-    inset 0 1px 0 #fff3,
-    0 6px 18px #4b2d7018;
-}
-.after-hours .button-primary:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    inset 0 1px 0 #fff3,
-    0 8px 20px #4b2d7025;
-}
-.ah-read-note {
-  margin-top: 18px;
-}
-.coffee-break {
-  display: block;
-  width: min(90%, 396px);
-  margin-top: 32px;
-  color: var(--accent);
-}
-@media (prefers-reduced-motion: no-preference) {
-  :root:not([data-reduced="true"]) .steam {
-    animation: steam 3s ease-in-out infinite alternate;
-  }
-}
-@keyframes steam {
-  to {
-    transform: translateY(-8px);
-    opacity: 0.45;
-  }
-}
-.after-hours .ah-conversation {
-  height: 650px;
-  border-radius: 18px;
-  border-color: var(--glass-edge);
-  box-shadow:
-    inset 0 1px 0 var(--glass-glint),
-    var(--iris-shadow);
-  background: var(--surface-chat);
-}
-.ah-chat-label {
-  background: #114f43;
-  color: #fffdfa;
-  border-radius: 17px 17px 0 0;
-  padding-block: 12px;
-}
-.ah-chat-label a {
-  color: inherit;
-}
-.ah-chat-label i {
-  background: #ffcf65;
-}
-.room-strip {
-  display: flex;
-  position: relative;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 clamp(10px, 1.5vw, 22px);
-  border-bottom: 1px solid var(--border);
-  font-size: clamp(12px, 1vw, 14px);
-}
-.room-strip > nav {
-  display: flex;
-  gap: clamp(10px, 1.6vw, 23px);
-}
-.room-strip > nav a {
-  display: grid;
-  align-items: center;
-  min-height: 44px;
-  border-bottom: 3px solid transparent;
-  color: var(--subtle);
-}
-.room-strip > nav a:is([aria-current], :hover) {
-  color: var(--accent);
-  border-color: currentColor;
-}
-.room-strip .ah-room-switcher {
-  position: static;
-  margin: 0;
-}
-.room-strip .ah-room-switcher summary {
-  background: none;
-  color: var(--text);
-  border: none;
-  font-size: inherit;
-  gap: 5px;
-  padding: 0;
-}
-.after-hours .public-room-header {
-  padding-top: 24px;
-}
-.ah-room-symbol {
-  border-radius: 14px;
-  box-shadow: inset 0 1px 0 var(--glass-glint);
-}
-.ah-room-switcher summary {
-  border-radius: 12px;
-  min-height: 44px;
-}
-.after-hours .public-chat-content {
-  border-radius: 0 0 18px 18px;
-}
-.after-hours .guest-composer {
-  border-radius: 18px;
-  box-shadow: inset 0 1px 0 var(--glass-glint);
-}
 .ah-community {
   grid-template-columns: 1.4fr 1fr;
   padding: 60px 0;
@@ -680,22 +539,12 @@ body {
   .ah-header > nav {
     display: none;
   }
-  .ah-arrival {
-    gap: 30px;
-    padding-top: 48px;
-  }
-  .ah-intro h1 {
-    font-size: clamp(42px, 5.7vw, 62px);
-  }
   .ah-identity {
     padding: 40px;
     gap: 36px;
   }
 }
 @media (min-width: 761px) and (max-width: 960px) {
-  .after-hours .ah-conversation {
-    height: 740px;
-  }
   .after-hours .public-room-header h2 {
     font-size: 18px;
   }
@@ -712,33 +561,6 @@ body {
   }
 }
 @media (max-width: 760px) {
-  .ah-arrival {
-    grid-template-columns: 1fr;
-    gap: 28px;
-    padding-block: 24px 44px;
-  }
-  .ah-intro h1 {
-    max-width: none;
-    font-size: clamp(35px, 10vw, 58px);
-  }
-  .ah-intro h1 br:first-of-type {
-    display: initial;
-  }
-  .coffee-break {
-    width: 160px;
-    margin: 10px auto 0;
-  }
-  .ah-lede {
-    max-width: 40ch;
-    font-size: 15px;
-    margin-bottom: 20px;
-  }
-  .ah-read-note {
-    display: none;
-  }
-  .after-hours .ah-conversation {
-    height: 590px;
-  }
   .ah-community {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -795,12 +617,6 @@ body {
   .ah-signin {
     min-height: 36px;
     font-size: 13px;
-  }
-  .ah-kicker {
-    font-size: 12px;
-  }
-  .ah-intro h1 {
-    margin-block: 18px;
   }
   .ah-actions {
     gap: 16px;
@@ -904,19 +720,12 @@ body {
     min-height: 135px;
   }
 }
-@media (max-width: 360px) {
-  .coffee-break {
-    display: none;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .coffee-break,
   .deck-card,
   .ah-identity-stage {
     transform: none !important;
   }
 }
-[data-reduced="true"] .coffee-break,
 [data-reduced="true"] .deck-card,
 [data-reduced="true"] .ah-identity-stage {
   transform: none !important;
@@ -995,5 +804,224 @@ body {
 @media (max-width: 650px) {
   .deck-peek {
     padding-inline: 20px;
+  }
+}
+
+/* The skyline and the public room share one grid. */
+.after-hours .ah-arrival {
+  display: grid;
+  grid-template-columns: clamp(235px, 24vw, 330px) minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+}
+.ah-arrival .ah-intro {
+  grid-column: 1/-1;
+  max-width: none;
+  margin-inline: calc(-1 * clamp(18px, 4vw, 64px));
+  padding: clamp(34px, 3.7vw, 62px) clamp(18px, 4vw, 64px);
+  background:
+    linear-gradient(90deg, #0c0908 5%, #0c0908aa 39%, transparent 62%),
+    #0c0908 url("/brand/skyline.webp") right center / auto 104% no-repeat;
+  color: #fff9f3;
+  border-bottom: 1px solid var(--border);
+}
+.ah-arrival .ah-intro h1 {
+  font:
+    normal clamp(44px, 5.1vw, 80px) / 1 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  max-width: 15ch;
+  margin: 0;
+  color: inherit;
+}
+.ah-intro .ah-lede {
+  max-width: none;
+  color: #f4eae4;
+  font-size: clamp(15px, 1.2vw, 19px);
+  margin: 17px 0 24px;
+  line-height: 1.5;
+}
+.ah-intro .ah-actions .button-primary,
+.ah-intro .ah-actions .button-primary:hover {
+  background: #ff671f;
+  color: #110c09;
+  border: none;
+  border-radius: 7px;
+  font-weight: 750;
+  padding: 14px 21px;
+  gap: 18px;
+  box-shadow: none;
+}
+.ah-intro .ah-actions .button-primary:hover {
+  background: #ff8951;
+}
+.room-strip {
+  position: relative;
+  padding: 24px 22px 20px 0;
+  min-width: 0;
+  border-right: 1px solid var(--border);
+}
+.room-strip h2,
+.ah-chat-label > span {
+  text-transform: uppercase;
+  font:
+    600 12px/1.5 "DM Sans",
+    sans-serif;
+  letter-spacing: 0.14em;
+}
+.room-strip h2 {
+  margin: 0 12px 14px;
+}
+.room-strip > nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 8px 12px;
+  font-weight: 550;
+  font-size: 15px;
+  border-radius: 7px;
+}
+.room-strip > nav a span:first-child {
+  width: 20px;
+  text-align: center;
+  font-size: 17px;
+}
+.room-strip > nav a span:last-child {
+  margin-left: auto;
+  font-size: 21px;
+}
+.room-strip > nav a:hover {
+  background: var(--elevated);
+}
+.room-strip > nav a[aria-current],
+.sidebar nav > a.active {
+  background: var(--action);
+  color: var(--action-text);
+  box-shadow: none;
+}
+.room-strip .ah-room-switcher {
+  margin: 10px 0 0;
+}
+.room-strip .ah-room-switcher nav {
+  bottom: 100%;
+  top: auto;
+}
+.after-hours .ah-conversation {
+  height: 620px;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
+  padding-left: clamp(16px, 2vw, 40px);
+}
+.ah-conversation .ah-chat-label {
+  background: none;
+  padding: 20px 0 12px;
+  border-radius: 0;
+}
+.ah-chat-label i {
+  background: #ff671f;
+}
+.ah-chat-label a {
+  font-size: 13px;
+}
+.ah-conversation .public-room-header {
+  padding: 16px 0;
+  background: transparent;
+}
+.after-hours .ah-conversation .public-room-header h2,
+.room-main .room-header h1 {
+  font:
+    normal clamp(24px, 2.35vw, 38px) / 1.12 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+}
+.ah-conversation .public-chat-content {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.ah-signin {
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 6px 14px;
+}
+@media (max-width: 760px) {
+  .after-hours .ah-arrival {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ah-arrival .ah-intro {
+    background-size:
+      100% 100%,
+      auto 88%;
+    background-position:
+      center,
+      66% bottom;
+    background-image:
+      linear-gradient(90deg, #0c0908fa 0%, #0c0908ca 48%, #0c09081a 100%),
+      url("/brand/skyline.webp");
+    padding-block: 30px;
+  }
+  .ah-arrival .ah-intro h1 {
+    font-size: clamp(36px, 8vw, 48px);
+  }
+  .ah-intro .ah-lede {
+    max-width: 29ch;
+    font-size: 14px;
+    text-shadow: 0 1px 4px #000;
+  }
+  .room-strip {
+    padding: 10px 0;
+    display: flex;
+    gap: 10px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .room-strip h2,
+  .room-strip > nav a span:last-child {
+    display: none;
+  }
+  .room-strip > nav {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .room-strip > nav a {
+    white-space: nowrap;
+    font-size: 13px;
+    min-height: 42px;
+    gap: 5px;
+  }
+  .room-strip .ah-room-switcher {
+    margin: 0;
+    position: static;
+  }
+  .room-strip .ah-room-switcher summary {
+    min-height: 42px;
+    gap: 6px;
+  }
+  .room-strip .ah-room-switcher nav {
+    top: 100%;
+    bottom: auto;
+  }
+  .after-hours .ah-conversation {
+    padding: 0;
+    height: 610px;
+  }
+  .ah-conversation .ah-chat-label {
+    padding: 12px 0;
+  }
+  .ah-chat-label > span {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+  .ah-chat-label a {
+    font-size: 11px;
+  }
+  .ah-signin {
+    padding: 4px 8px;
   }
 }

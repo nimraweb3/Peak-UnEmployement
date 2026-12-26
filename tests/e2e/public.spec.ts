@@ -28,7 +28,7 @@ test("chat-first public page, intentional join, keyboard dismissal and room cont
   expect(testSession.ok()).toBe(false);
   await expect(page).toHaveTitle(/Peak Unemployment/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Currently",
+    "The Unemployment Lounge",
   );
   await expect(
     page.getByRole("heading", { name: "Couldn’t load the conversation." }),
@@ -162,7 +162,7 @@ test("public HTML and real not-found status are available before JavaScript", as
 }) => {
   const html = await request.get("/");
   expect(html.status()).toBe(200);
-  expect(await html.text()).toContain("Currently");
+  expect(await html.text()).toContain("The Unemployment Lounge");
   expect(await html.text()).toContain("application/ld+json");
   const privacy = await request.get("/privacy");
   expect(privacy.status()).toBe(200);

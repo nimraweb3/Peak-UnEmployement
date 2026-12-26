@@ -38,7 +38,7 @@ test("public conversation and both shifts reflow with no axe violations", async 
   for(const width of [320,375,390,430,768,1024,1280,1440,1920]) {
     await page.setViewportSize({width,height:900});
     await page.goto("/");
-    await expect(page.getByRole("heading",{level:1})).toContainText("Currently");
+    await expect(page.getByRole("heading",{level:1})).toContainText("The Unemployment Lounge");
     for(const theme of ["Day Shift","Night Shift"]) {
       await page.getByRole("radio",{name:theme,exact:true}).check();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
