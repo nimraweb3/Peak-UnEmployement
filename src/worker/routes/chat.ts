@@ -4,6 +4,40 @@ import { z } from "zod";
 import { messageSchema, reactionSchema, uuid } from "../../shared/schemas";
 import { unwrap, messageSelect, type Env } from "../lib";
 const app = new Hono<Env>();
+
+// PostgREST cannot reliably embed the recursive messages relationship.
+// Resolve one batch with the reader's session, scoped to this same thread.
+async function withReplies<T extends { reply_to_message_id?: string | null }>(
+  db: Env["Variables"]["db"],
+  field: "room_id" | "conversation_id",
+  id: string,
+  items: T[],
+) {
+  const ids = [
+    ...new Set(
+      items.flatMap((item) =>
+        item.reply_to_message_id ? [item.reply_to_message_id] : [],
+      ),
+    ),
+  ];
+  if (!ids.length) return items;
+  const originals = unwrap(
+    await db
+      .from("messages")
+      .select(
+        "id,content,deleted_at,sender_id,profiles!messages_sender_id_fkey(username)",
+      )
+      .eq(field, id)
+      .in("id", ids),
+  );
+  const byId = new Map(originals.map((row) => [row.id, row]));
+  return items.map((item) => ({
+    ...item,
+    reply: item.reply_to_message_id
+      ? (byId.get(item.reply_to_message_id) ?? null)
+      : null,
+  }));
+}
 app.get("/api/rooms", async (c) =>
   c.json(unwrap(await c.get("db").from("rooms").select("*").order("slug"))),
 );
@@ -55,7 +89,7 @@ for (const kind of ["rooms", "conversations"] as const) {
     const items = unwrap(await query);
     const last = items.at(-1);
     return c.json({
-      items,
+      items: await withReplies(db, field, id, items),
       next:
         items.length === 40 && last
           ? btoa(JSON.stringify({ at: last.created_at, id: last.id }))
@@ -79,7 +113,7 @@ for (const kind of ["rooms", "conversations"] as const) {
         .maybeSingle(),
     );
     if (!item) throw new HTTPException(404, { message: "Message unavailable" });
-    return c.json(item);
+    return c.json((await withReplies(db, field, id, [item]))[0]);
   });
   app.post(`/api/${kind}/:id/messages`, async (c) => {
     const payload = messageSchema.parse(await c.req.json());
