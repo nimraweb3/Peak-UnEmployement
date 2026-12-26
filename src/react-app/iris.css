@@ -1,19 +1,19 @@
 /* Midnight Iris: optical depth at the edges, quiet surfaces for conversation. */
 :root {
-  --glass-surface: #fcfaffed;
-  --glass-edge: #b9a7d280;
+  --glass-surface: #fffef9;
+  --glass-edge: #b2c7ba;
   --glass-glint: #ffffffc2;
-  --iris-light: #a38bdc30;
-  --iris-blue: #6889ed1c;
+  --iris-light: #52978019;
+  --iris-blue: #f6b65015;
   --iris-shadow: 0 24px 70px #35204e12;
   --radius-bubble: 22px;
 }
 [data-theme="dark"] {
-  --glass-surface: #1c1628ed;
-  --glass-edge: #a995ca42;
+  --glass-surface: #182a25;
+  --glass-edge: #456158;
   --glass-glint: #e6d9ff24;
-  --iris-light: #9274e81c;
-  --iris-blue: #6889ed16;
+  --iris-light: #498e741c;
+  --iris-blue: #f6b65010;
   --iris-shadow: 0 24px 70px #0005;
   color-scheme: dark;
 }

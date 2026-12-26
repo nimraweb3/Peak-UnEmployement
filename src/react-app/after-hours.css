@@ -672,7 +672,7 @@
   background: var(--accent-soft);
   border-radius: 34px;
   position: relative;
-  box-shadow: inset -6px -8px 0 #6845b812;
+  box-shadow: inset -6px -8px 0 #00645212;
   transition:
     border-radius 0.3s,
     background 0.3s;
@@ -793,7 +793,7 @@
   }
 }
 [data-theme="dark"] {
-  --action: #c7b3ff;
+  --action: #92e6c4;
   --action-text: #11151b;
 }
 [data-theme="dark"] .after-hours .button-primary {
