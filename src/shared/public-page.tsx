@@ -200,31 +200,46 @@ export function PublicPage({
                 <p>{roomDescriptions[slug]}</p>
               </div>
             </header>
-            <details className="ah-room-switcher">
-              <summary>
-                <span>#{slug === "lounge" ? " main lounge" : " " + slug}</span>
-                <span>
-                  Change room <span aria-hidden="true">⌄</span>
-                </span>
-              </summary>
-              <nav aria-label="Public chatrooms">
+            <div className="room-strip">
+              <nav aria-label="Quick rooms">
                 {[
-                  { slug: "lounge", name: "The main lounge" },
-                  ...industries,
-                ].map((r) => (
+                  ["lounge", "Lounge"],
+                  ["tech", "Tech"],
+                  ["design", "Design"],
+                ].map(([id, label]) => (
                   <a
-                    key={r.slug}
-                    href={r.slug === "lounge" ? "/" : "/rooms/" + r.slug}
-                    aria-current={slug === r.slug ? "page" : undefined}
-                    onClick={(e) => changeRoom(e, r.slug)}
+                    key={id}
+                    href={id === "lounge" ? "/" : "/rooms/" + id}
+                    aria-current={slug === id ? "page" : undefined}
+                    onClick={(e) => changeRoom(e, id)}
                   >
-                    <span aria-hidden="true">#</span>
-                    {r.name}
-                    {slug === r.slug && <span aria-hidden="true">✓</span>}
+                    {label}
                   </a>
                 ))}
               </nav>
-            </details>
+              <details className="ah-room-switcher">
+                <summary>
+                  All rooms <span aria-hidden="true">⌄</span>
+                </summary>
+                <nav aria-label="Public chatrooms">
+                  {[
+                    { slug: "lounge", name: "The main lounge" },
+                    ...industries,
+                  ].map((r) => (
+                    <a
+                      key={r.slug}
+                      href={r.slug === "lounge" ? "/" : "/rooms/" + r.slug}
+                      aria-current={slug === r.slug ? "page" : undefined}
+                      onClick={(e) => changeRoom(e, r.slug)}
+                    >
+                      <span aria-hidden="true">#</span>
+                      {r.name}
+                      {slug === r.slug && <span aria-hidden="true">✓</span>}
+                    </a>
+                  ))}
+                </nav>
+              </details>
+            </div>
             <div className="public-chat-content" data-nosnippet="">
               {chat || (
                 <>

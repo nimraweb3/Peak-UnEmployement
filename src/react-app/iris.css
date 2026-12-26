@@ -130,7 +130,7 @@ body {
 }
 .after-hours .ah-conversation {
   height: 650px;
-  border-radius: 26px;
+  border-radius: 18px;
   border-color: var(--glass-edge);
   box-shadow:
     inset 0 1px 0 var(--glass-glint),
@@ -138,9 +138,52 @@ body {
   background: var(--surface-chat);
 }
 .ah-chat-label {
-  background: var(--glass-surface);
-  border-radius: 26px 26px 0 0;
-  padding-block: 16px;
+  background: #114f43;
+  color: #fffef9;
+  border-radius: 17px 17px 0 0;
+  padding-block: 12px;
+}
+.ah-chat-label a {
+  color: inherit;
+}
+.ah-chat-label i {
+  background: #ffcf65;
+}
+.room-strip {
+  display: flex;
+  position: relative;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 clamp(10px, 1.5vw, 22px);
+  border-bottom: 1px solid var(--border);
+  font-size: clamp(12px, 1vw, 14px);
+}
+.room-strip > nav {
+  display: flex;
+  gap: clamp(10px, 1.6vw, 23px);
+}
+.room-strip > nav a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+}
+.room-strip > nav a:is([aria-current], :hover) {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.room-strip .ah-room-switcher {
+  position: static;
+  margin: 0;
+}
+.room-strip .ah-room-switcher summary {
+  background: none;
+  color: var(--text);
+  border: none;
+  font-size: inherit;
+  gap: 5px;
+  padding: 0;
 }
 .after-hours .public-room-header {
   padding-top: 24px;
@@ -154,7 +197,7 @@ body {
   min-height: 44px;
 }
 .after-hours .public-chat-content {
-  border-radius: 0 0 26px 26px;
+  border-radius: 0 0 18px 18px;
 }
 .after-hours .guest-composer {
   border-radius: 18px;
