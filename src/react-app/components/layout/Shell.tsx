@@ -43,6 +43,10 @@ export default function Shell() {
   }, [location.pathname, profile?.onboarding_completed]);
   const [open, setOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
+  const [roomQuery, setRoomQuery] = useState("");
+  const matchingRooms = industries.filter((room) =>
+    room.name.toLowerCase().includes(roomQuery.trim().toLowerCase()),
+  );
   const admin = useQuery({
     queryKey: ["admin"],
     queryFn: () => api<{ admin: boolean }>("/admin"),
@@ -146,7 +150,10 @@ export default function Shell() {
             className="icon-button sidebar-toggle"
             aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}
             aria-expanded={!collapsed}
-            onClick={() => setCollapsed(!collapsed)}
+            onClick={() => {
+              setRoomQuery("");
+              setCollapsed(!collapsed);
+            }}
           >
             {collapsed ? (
               <PanelLeftOpen size={19} />
@@ -154,7 +161,7 @@ export default function Shell() {
               <PanelLeftClose size={19} />
             )}
           </button>
-          <div className="sidebar-caption">Your corner of the internet.</div>
+
           <nav onClick={() => setOpen(false)}>
             <NavLink
               to="/app/lounge"
@@ -174,9 +181,25 @@ export default function Shell() {
               <span className="nav-text">Discover rooms</span>
             </button>
             <span className="nav-label">YOUR ROOMS</span>
-            {industries.map((room) => (
+            {!collapsed && (
+              <input
+                type="search"
+                className="room-filter"
+                aria-label="Filter industry rooms"
+                placeholder="Find a room…"
+                value={roomQuery}
+                onChange={(e) => setRoomQuery(e.target.value)}
+              />
+            )}
+            {!matchingRooms.length && (
+              <span className="no-rooms" role="status">
+                No matching rooms
+              </span>
+            )}
+            {matchingRooms.map((room) => (
               <NavLink
                 to={`/app/rooms/${room.slug}`}
+                onClick={() => setRoomQuery("")}
                 key={room.slug}
                 aria-label={room.name}
                 title={room.name}
