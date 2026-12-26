@@ -1,4 +1,3 @@
-/* Midnight Iris: optical depth at the edges, quiet surfaces for conversation. */
 :root {
   --glass-surface: #fffef9;
   --glass-edge: #b2c7ba;
@@ -47,25 +46,12 @@ body {
   position: relative;
   isolation: isolate;
 }
-.after-hours::before {
-  content: "";
-  position: absolute;
-  inset: 70px 0 auto;
-  height: 800px;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 78% 34%, var(--iris-light), transparent 62%),
-    radial-gradient(ellipse at 12% 65%, var(--iris-blue), transparent 55%);
-}
 .ah-header {
-  margin-top: 20px;
-  min-height: 76px;
-  padding: 12px 20px;
-  border: 1px solid var(--glass-edge);
-  border-radius: 22px;
-  background: var(--glass-surface);
-  box-shadow: inset 0 1px 0 var(--glass-glint);
+  margin: 0;
+  min-height: 78px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--glass-edge);
+  background: var(--bg);
 }
 .ah-header > nav {
   gap: 24px;
@@ -79,7 +65,7 @@ body {
 .ah-arrival {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(30px, 5vw, 78px);
-  padding-block: 70px 74px;
+  padding-block: 46px 64px;
   align-items: center;
 }
 .ah-intro {
@@ -99,6 +85,10 @@ body {
   margin: 26px 0;
 }
 .ah-intro h1 > span {
+  font:
+    italic 1.04em/1.06 Georgia,
+    serif;
+  letter-spacing: -0.055em;
   color: var(--accent);
 }
 .ah-lede {
@@ -121,56 +111,22 @@ body {
 .ah-read-note {
   margin-top: 18px;
 }
-.iris-orbit {
-  position: relative;
-  width: 300px;
-  height: 130px;
-  margin-top: 20px;
-  transform: translateY(var(--depth-y, 0px));
-  pointer-events: none;
-}
-.orbit-ring {
-  position: absolute;
-  width: 170px;
-  height: 90px;
-  left: 8px;
-  top: 12px;
-  border: 16px solid #b6a1e3;
-  border-top-color: #e3d8fa;
-  border-right-color: #7466aa;
-  border-bottom-color: #777ab7;
-  border-radius: 50%;
-  transform: rotate(-24deg);
-  box-shadow:
-    inset 1px 3px 7px #fff8,
-    2px 8px 16px #31234126;
-}
-.orbit-bubble {
-  position: absolute;
-  left: 138px;
-  top: 30px;
-  width: 76px;
-  height: 58px;
-  border-radius: 24px 24px 24px 5px;
-  display: grid;
-  place-items: center;
-  font: 700 30px var(--font-display);
-  padding-bottom: 12px;
+.coffee-break {
+  display: block;
+  width: min(90%, 396px);
+  margin-top: 32px;
   color: var(--accent);
-  border: 1px solid var(--glass-edge);
-  background: var(--glass-surface);
-  box-shadow:
-    inset 0 2px 2px var(--glass-glint),
-    0 8px 20px #29203820;
-  transform: rotate(9deg);
 }
-.orbit-caption {
-  position: absolute;
-  bottom: 0;
-  left: 32px;
-  font-size: 9px;
-  letter-spacing: 0.13em;
-  color: var(--subtle);
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduced="true"]) .steam {
+    animation: steam 3s ease-in-out infinite alternate;
+  }
+}
+@keyframes steam {
+  to {
+    transform: translateY(-8px);
+    opacity: 0.45;
+  }
 }
 .after-hours .ah-conversation {
   height: 650px;
@@ -693,8 +649,9 @@ body {
   .ah-intro h1 br:first-of-type {
     display: initial;
   }
-  .iris-orbit {
-    display: none;
+  .coffee-break {
+    width: 190px;
+    margin: 14px auto 0;
   }
   .ah-lede {
     max-width: 40ch;
@@ -873,13 +830,13 @@ body {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .iris-orbit,
+  .coffee-break,
   .deck-card,
   .ah-identity-stage {
     transform: none !important;
   }
 }
-[data-reduced="true"] .iris-orbit,
+[data-reduced="true"] .coffee-break,
 [data-reduced="true"] .deck-card,
 [data-reduced="true"] .ah-identity-stage {
   transform: none !important;

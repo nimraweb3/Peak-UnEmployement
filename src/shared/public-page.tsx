@@ -102,7 +102,7 @@ export function PublicPage({
               <span className="ah-small-mark" aria-hidden="true">
                 ↳
               </span>{" "}
-              For the days between jobs
+              The group chat between jobs
             </div>
             <h1>
               Currently
@@ -112,8 +112,8 @@ export function PublicPage({
               <span>Currently online.</span>
             </h1>
             <p className="ah-lede">
-              A little corner of the internet for people figuring things out.
-              Pull up a chair.
+              Swap interview stories, ask for advice, or just listen in. No real
+              name needed.
             </p>
             <div className="ah-actions">
               <a
@@ -128,15 +128,58 @@ export function PublicPage({
                 Read the room <span aria-hidden="true">↓</span>
               </a>
             </div>
-            <p className="ah-read-note">
-              <span aria-hidden="true">◎</span> Or just read the room. That’s
-              fine too.
-            </p>
-            <div className="iris-orbit" aria-hidden="true" data-depth="28">
-              <span className="orbit-ring" />
-              <span className="orbit-bubble">...</span>
-              <span className="orbit-caption">OFF THE CLOCK. STILL HERE.</span>
-            </div>
+            <svg
+              className="coffee-break"
+              viewBox="0 0 410 150"
+              aria-hidden="true"
+              fill="none"
+              stroke="#183930"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="201" cy="80" r="69" fill="#ffcf65" stroke="none" />
+              <path d="M20 136h369" stroke="currentColor" />
+              <path
+                d="M145 124C94 134 42 121 57 98s52 9 31 10"
+                strokeWidth="21"
+              />
+              <path
+                d="M145 124C94 134 42 121 57 98s52 9 31 10"
+                strokeWidth="15"
+                stroke="#f48a4b"
+              />
+              <path
+                fill="#f48a4b"
+                d="M112 134c-6-45 30-87 92-60l9-45 28 25 31-22 4 50c5 34-16 53-49 53Z"
+              />
+              <path
+                d="m143 81 7 13m4-18 6 11m68-32 3 9m7-9 1 9m8-9-1 9"
+                strokeWidth="6"
+              />
+              <path d="M218 81q7 9 14 0m21 0q7 9 13 0m-27 8 4 3 4-3Zm-6 6q-4 6-10 1m10-1q5 6 10 1m-35-5-18-3m18 9-16 3m67-9 18-3m-18 9 16 4" />
+              <path
+                fill="#fff9eb"
+                d="M176 135c0-24 34-24 34 0Zm76 0c0-24 34-24 34 0Z"
+              />
+              <path fill="#236f59" d="M191 128h67l-6 8H105L87 66h89Z" />
+              <path
+                d="M135 90q-12-10-12 2 0 7 16 15 11-12 8-18-5-7-12 1"
+                fill="#fff9eb"
+              />
+              <path d="M348 102c27-10 24 23-4 19" strokeWidth="6" />
+              <path fill="#fff9eb" d="M301 94h50l-6 41h-38Z" />
+              <path d="M318 112q8 10 16 0" />
+              <path
+                className="steam"
+                stroke="currentColor"
+                d="M317 81c-16-16 15-15 0-32m16 32c-12-12 12-13 2-23"
+              />
+              <path
+                stroke="currentColor"
+                d="M63 40v20m-10-10h20m300 15v12m-6-6h12M152 32l-7-13m16 8 2-15"
+              />
+            </svg>
           </div>
           <section
             className="home-chat ah-conversation"
@@ -319,7 +362,9 @@ export function PublicPage({
         </section>
         <section className="ah-invitation">
           <div>
-            <span className="ah-section-label">Your first message can be just a hello.</span>
+            <span className="ah-section-label">
+              Your first message can be just a hello.
+            </span>
             <h2>Still here? Come say hi.</h2>
           </div>
           <a
@@ -336,7 +381,7 @@ export function PublicPage({
         <a href="/" aria-label="Peak Unemployment home">
           <Brand />
         </a>
-        <span>For the days between jobs.</span>
+        <span>The group chat between jobs.</span>
         <nav aria-label="Footer navigation">
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
