@@ -130,6 +130,17 @@ test("demo identities, persisted chat, reactions, consent and blocking", async (
     await a.goto(origin + "/");
     await expect(a.getByLabel("Message", { exact: true })).toBeVisible();
     await a.setViewportSize({ width: 1440, height: 1000 });
+    const filter = a.getByRole("searchbox", { name: "Filter industry rooms" });
+    await filter.fill("desIGN");
+    await expect(
+      a.locator(".sidebar").getByText("Design & Creative"),
+    ).toBeVisible();
+    await expect(
+      a.locator(".sidebar").getByText("Tech & Software"),
+    ).toHaveCount(0);
+    await filter.fill("zzzzz");
+    await expect(a.getByText("No matching rooms")).toBeVisible();
+    await filter.clear();
     await a.screenshot({
       path: "docs/screenshots/community-demo-desktop.png",
       fullPage: true,

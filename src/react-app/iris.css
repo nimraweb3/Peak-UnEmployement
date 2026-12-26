@@ -513,6 +513,9 @@ body {
   color: var(--text);
   border-radius: 8px;
 }
+.sidebar .room-filter:focus-visible {
+  outline-offset: -2px;
+}
 .no-rooms {
   padding: 12px;
   font-size: 14px;
