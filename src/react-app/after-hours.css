@@ -92,22 +92,21 @@
 }
 .after-hours .button-primary {
   border-radius: 7px;
-  box-shadow: 0 3px 0 #493078;
+  box-shadow: 0 3px 0 #0002;
   padding: 14px 20px;
   min-height: 48px;
   gap: 20px;
   transition:
     transform 0.18s,
-    box-shadow 0.18s,
-    background 0.18s;
+    box-shadow 0.18s;
 }
 .after-hours .button-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 0 #493078;
+  box-shadow: 0 5px 0 #0002;
 }
 .after-hours .button-primary:active {
   transform: translateY(1px);
-  box-shadow: 0 1px 0 #493078;
+  box-shadow: 0 1px 0 #0002;
 }
 .ah-text-link {
   font-size: 14px;
